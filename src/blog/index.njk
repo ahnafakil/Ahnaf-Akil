@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+title: Blog
+description: "Posts and notes from Ahnaf Akil in Troy, Michigan. Newest first."
+permalink: /blog/
+---
+<section class="page-head">
+  <div class="wrap-narrow">
+    <p class="eyebrow">The blog</p>
+    <h1>Writing</h1>
+    <p class="lead">Posts and notes, newest first. <a href="/feed.xml">RSS feed</a></p>
+    {% if collections.tagList.length %}
+    <ul class="tag-list tag-cloud" aria-label="Browse by tag">
+      {% for t in collections.tagList %}<li><a href="/blog/tags/{{ t.name | slugTag }}/">{{ t.name }} <span class="count">{{ t.count }}</span></a></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap-narrow">
+    {% set hl = "h2" %}
+    <div class="post-list">
+      {% for post in collections.posts %}{% include "post-item.njk" %}{% else %}
+      <p class="empty">No posts yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>

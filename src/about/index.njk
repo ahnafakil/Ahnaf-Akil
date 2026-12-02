@@ -1,0 +1,49 @@
+---
+layout: layouts/base.njk
+title: About
+description: "About Ahnaf Akil — based in Troy, Michigan, speaks Bangla and English, travel agent with Fora Travel and founder of Nexify Travel Agency."
+permalink: /about/
+---
+<section class="page-head">
+  <div class="wrap about-grid">
+    <div class="about-intro">
+      <p class="eyebrow">About</p>
+      <h1>I’m Ahnaf.</h1>
+      <p class="lead">I live in Troy, Michigan, and I speak Bangla and English. I’m a travel agent, I run a couple of businesses, and I write here.</p>
+    </div>
+    <div class="about-photo">
+      {% set sizes = '(max-width: 760px) 70vw, 360px' %}{% set lazy = false %}{% include "headshot.njk" %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap"><div class="prose about-body">
+    <h2>What I do</h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3>Travel agent, Fora Travel</h3>
+        <p>I help people plan travel: flights between Detroit (DTW) and Dhaka, Hajj and Umrah trips, and family vacations.</p>
+      </article>
+      <article class="card">
+        <h3>Founder, Nexify Travel Agency</h3>
+        <p>I’m the founder of Nexify Travel Agency. <a href="{{ site.nexifyUrl }}" rel="noopener">Visit nexifyta.com</a>.</p>
+      </article>
+      <article class="card">
+        <h3>Clothing business</h3>
+        <p>I also run a clothing business alongside the travel work.</p>
+      </article>
+    </div>
+
+    <h2>A bit more</h2>
+    <ul class="facts">
+      <li><strong>Based in:</strong> Troy, Michigan</li>
+      <li><strong>Languages:</strong> Bangla and English</li>
+      <li><strong>Studied:</strong> Computer science at the University of Michigan–Dearborn</li>
+    </ul>
+
+    <h2>Why this blog</h2>
+    <p>This is the place where I write things down. You’ll find the posts on the <a href="/blog/">blog</a>, and you can follow along with the <a href="/feed.xml">RSS feed</a>.</p>
+    <p><a class="btn btn-primary" href="/contact/">Get in touch</a></p>
+  </div></div>
+</section>

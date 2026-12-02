@@ -1,0 +1,44 @@
+# Decap CMS — the writing interface at https://ahnafakil.com/admin/
+#
+# Login method: Netlify Identity + Git Gateway (see README.md > "Turn on the CMS").
+# Note: Netlify marks Git Gateway as deprecated for NEW setups (it still works).
+# If it ever gives trouble, swap the backend block for the GitHub one below.
+backend:
+  name: git-gateway
+  branch: main
+
+# --- Alternative: log in with GitHub directly (needs a GitHub OAuth app wired through Netlify) ---
+# backend:
+#   name: github
+#   repo: ahnafakil/Ahnaf-Akil
+#   branch: main
+
+# "simple" = hit Publish and the post goes live. For a review step first, uncomment:
+# publish_mode: editorial_workflow
+
+media_folder: "src/assets/img/uploads"   # where uploaded images are saved in the repo
+public_folder: "/assets/img/uploads"     # how they are addressed on the website
+
+site_url: https://ahnafakil.com
+display_url: https://ahnafakil.com
+logo_url: https://ahnafakil.com/assets/img/akil-400.webp
+
+collections:
+  - name: "posts"
+    label: "Blog posts"
+    label_singular: "Post"
+    folder: "src/posts"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    summary: "{{title}} — {{date | date('YYYY-MM-DD')}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish date", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ssZ", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
+      - { label: "Short description", name: "description", widget: "text", hint: "One or two sentences. Shown on the blog list, the home page, search results and link previews." }
+      - { label: "Cover image", name: "cover", widget: "image", required: false, hint: "Optional. Upload an image about 1600 px wide (JPG or WebP) to keep the site fast." }
+      - { label: "Tags", name: "tags", widget: "list", required: false, hint: "Optional. Add a word and press enter, e.g. travel." }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false, hint: "Turn on to keep the post off the site until it's ready." }
+      - { label: "Body", name: "body", widget: "markdown" }

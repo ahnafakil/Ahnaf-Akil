@@ -1,0 +1,24 @@
+---
+eleventyExcludeFromCollections: true
+noindex: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Write — ahnafakil.com</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- Netlify Identity (login) + Decap CMS (the writing interface) -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
+  <script>
+    if (window.CMS) {
+      CMS.registerPreviewStyle("/assets/css/main.css");
+    }
+  </script>
+</body>
+</html>

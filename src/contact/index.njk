@@ -1,0 +1,43 @@
+---
+layout: layouts/base.njk
+title: Contact
+description: "Get in touch with Ahnaf Akil — send a message through the form or email aakil18@aol.com."
+permalink: /contact/
+---
+<section class="page-head">
+  <div class="wrap-narrow">
+    <p class="eyebrow">Contact</p>
+    <h1>Say hello</h1>
+    <p class="lead">Questions, travel plans, or a note about something I wrote — send me a message and I’ll get back to you.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap contact-grid">
+    <form class="form" name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="visually-hidden" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="field"><label for="name">Your name</label><input id="name" type="text" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="email">Your email</label><input id="email" type="email" name="email" required autocomplete="email"></div>
+      <div class="field"><label for="subject">Subject</label><input id="subject" type="text" name="subject" required></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="6" required></textarea></div>
+      <button type="submit" class="btn btn-primary">Send message</button>
+    </form>
+
+    <aside class="contact-side" aria-label="Other ways to reach me">
+      <div class="card">
+        <h2 class="h3">Email</h2>
+        <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      </div>
+      <div class="card">
+        <h2 class="h3">Nexify Travel Agency</h2>
+        <p>Planning a trip? <a href="{{ site.nexifyUrl }}" rel="noopener">nexifyta.com</a></p>
+      </div>
+      <div class="card">
+        <h2 class="h3">Elsewhere</h2>
+        <p><a href="{{ site.linkedinUrl }}" rel="noopener">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
+        <p class="muted">Based in Troy, Michigan.</p>
+      </div>
+    </aside>
+  </div>
+</section>

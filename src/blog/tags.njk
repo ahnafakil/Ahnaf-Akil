@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.tagList
+  size: 1
+  alias: tag
+permalink: "/blog/tags/{{ tag.name | slugTag }}/"
+eleventyComputed:
+  title: "Posts tagged “{{ tag.name }}”"
+  description: "Posts tagged “{{ tag.name }}” on the blog of Ahnaf Akil."
+---
+<section class="page-head">
+  <div class="wrap-narrow">
+    <p class="eyebrow"><a href="/blog/">← Blog</a></p>
+    <h1>Tagged: {{ tag.name }}</h1>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap-narrow">
+    {% set hl = "h2" %}
+    <div class="post-list">
+      {% for post in collections.posts %}{% if tag.name in post.data.tags %}{% include "post-item.njk" %}{% endif %}{% endfor %}
+    </div>
+  </div>
+</section>

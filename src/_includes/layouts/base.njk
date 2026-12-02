@@ -1,0 +1,96 @@
+{%- set pageTitle = (title + " — " + site.name) if (title and not isHome) else (site.name + " — " + site.tagline) -%}
+{%- set pageDesc = description or site.description -%}
+{%- set canonical = (page.url | absoluteUrl(site.url)) -%}
+{%- set ogImg = ((ogImage or site.ogImage) | absoluteUrl(site.url)) -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<link rel="canonical" href="{{ canonical }}">
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
+<meta name="theme-color" content="#FBF6EE">
+<meta name="author" content="{{ site.name }}">
+
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:title" content="{{ title if (title and not isHome) else pageTitle }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ ogImg }}">
+{% if not ogImage %}<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{% endif %}<meta property="og:image:alt" content="{{ ogImageAlt or 'Ahnaf Akil — personal site and blog' }}">
+{% if ogType == 'article' %}
+<meta property="article:published_time" content="{{ date | dateIso }}">
+<meta property="article:author" content="{{ site.name }}">
+{% for t in tags or [] %}<meta property="article:tag" content="{{ t }}">
+{% endfor %}{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title if (title and not isHome) else pageTitle }}">
+<meta name="twitter:description" content="{{ pageDesc }}">
+<meta name="twitter:image" content="{{ ogImg }}">
+{% if site.twitterHandle %}<meta name="twitter:site" content="{{ site.twitterHandle }}">{% endif %}
+
+<link rel="alternate" type="application/rss+xml" title="{{ site.name }} — Blog" href="/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/css/main.css">
+{% block head %}{% endblock %}
+{% if structuredData %}<script type="application/ld+json">{{ structuredData | dump | safe }}</script>{% endif %}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="{{ site.name }} — home">{{ site.name }}</a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="/"{% if isHome %} aria-current="page"{% endif %}>Home</a></li>
+        <li><a href="/blog/"{% if page.url == '/blog/' or page.url.startsWith('/blog/') %} aria-current="page"{% endif %}>Blog</a></li>
+        <li><a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+        <li><a href="/contact/"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{ content | safe }}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">{{ site.name }}</p>
+      <p class="footer-note">Troy, Michigan · Bangla &amp; English</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/feed.xml">RSS</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="{{ site.nexifyUrl }}" rel="noopener">Nexify Travel</a></li>
+    </ul>
+    <p class="footer-copy">© {{ site.year }} {{ site.name }}</p>
+  </div>
+</footer>
+
+{# Netlify Identity invite/recovery links land on "/#invite_token=…". Send them to the CMS. #}
+<script>
+  if (/(invite|recovery|confirmation)_token=/.test(location.hash) && location.pathname.indexOf("/admin") !== 0) {
+    location.replace("/admin/" + location.hash);
+  }
+</script>
+</body>
+</html>

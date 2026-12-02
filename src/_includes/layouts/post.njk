@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+---
+{% set prev = collections.posts | getNextCollectionItem(page) %}
+{% set next = collections.posts | getPreviousCollectionItem(page) %}
+<article class="wrap-narrow post">
+  <header class="post-header">
+    <p class="post-meta">
+      <time datetime="{{ page.date | dateIso }}">{{ page.date | dateDisplay }}</time>
+      <span aria-hidden="true">·</span> {{ content | readingTime }} min read
+      {% if sample %}<span class="badge badge-sample">Sample</span>{% endif %}
+      {% if draft %}<span class="badge badge-draft">Draft</span>{% endif %}
+    </p>
+    <h1 class="post-title">{{ title }}</h1>
+    {% if description %}<p class="post-lede">{{ description }}</p>{% endif %}
+    {% if tags and tags.length %}
+    <ul class="tag-list" aria-label="Tags">{% for t in tags %}<li><a href="/blog/tags/{{ t | slugTag }}/">{{ t }}</a></li>{% endfor %}</ul>
+    {% endif %}
+  </header>
+
+  {% if sample %}
+  <aside class="notice" role="note">
+    <strong>This is a sample post.</strong> It is placeholder text so you can see how a post looks. It is not a real article and says nothing about me. Delete it from the CMS (or set <code>draft</code>) when you publish your first real post.
+  </aside>
+  {% endif %}
+
+  {% if cover %}<figure class="post-cover"><img src="{{ cover }}" alt="" decoding="async"></figure>{% endif %}
+
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+
+  <footer class="post-footer">
+    <div class="author-card">
+      <div class="author-photo">{% set sizes = '72px' %}{% set lazy = true %}{% include "headshot.njk" %}</div>
+      <p><strong>Ahnaf Akil</strong> lives in Troy, Michigan. <a href="/about/">More about me</a> · <a href="/contact/">Say hello</a></p>
+    </div>
+    <nav class="post-nav" aria-label="More posts">
+      {% if prev %}<a class="post-nav-link" href="{{ prev.url }}" rel="prev"><span>← Newer</span>{{ prev.data.title }}</a>{% else %}<span></span>{% endif %}
+      {% if next %}<a class="post-nav-link post-nav-next" href="{{ next.url }}" rel="next"><span>Older →</span>{{ next.data.title }}</a>{% else %}<span></span>{% endif %}
+    </nav>
+    <p><a href="/blog/">← All posts</a></p>
+  </footer>
+</article>

@@ -1,0 +1,67 @@
+---
+layout: layouts/base.njk
+isHome: true
+title: Home
+description: "Hi, I'm Ahnaf Akil. I live in Troy, Michigan and this is where I write. Read the latest posts, learn a little about me, and get in touch."
+structuredData:
+  "@context": "https://schema.org"
+  "@type": "Person"
+  name: Ahnaf Akil
+  url: "https://ahnafakil.com/"
+  homeLocation: { "@type": "Place", name: "Troy, Michigan" }
+  knowsLanguage: [Bengali, English]
+  sameAs: ["https://nexifyta.com", "https://linkedin.com/in/ahnafakil"]
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Ahnaf Akil · Troy, Michigan</p>
+      <h1>Hi, I’m Ahnaf. <em>This is where I write.</em></h1>
+      <p class="lead">I’m a travel agent who speaks Bangla and English, and I live in Troy, Michigan. This site is my corner of the internet for posts, notes and stories.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/blog/">Read the blog</a>
+        <a class="btn btn-ghost" href="/about/">About me</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      {% set sizes = '(max-width: 760px) 70vw, 400px' %}{% set lazy = false %}{% include "headshot.njk" %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="latest-h">
+  <div class="wrap-narrow">
+    <div class="section-head">
+      <h2 id="latest-h">Latest writing</h2>
+      <a class="more-link" href="/blog/">All posts →</a>
+    </div>
+    <div class="post-list">
+      {% for post in collections.posts | limit(5) %}{% include "post-item.njk" %}{% else %}
+      <p class="empty">No posts yet — the first one is on its way.</p>
+      {% endfor %}
+    </div>
+    <p class="rss-note">Prefer a feed reader? <a href="/feed.xml">Subscribe via RSS</a>.</p>
+  </div>
+</section>
+
+<section class="section section-tint" aria-labelledby="about-h">
+  <div class="wrap-narrow">
+    <h2 id="about-h">About</h2>
+    <p class="lead">I’m Ahnaf Akil, based in Troy, Michigan. I speak Bangla and English.</p>
+    <p>I’m a travel agent with Fora Travel, helping people with flights between Detroit (DTW) and Dhaka, Hajj and Umrah trips, and family vacations. I also founded <a href="{{ site.nexifyUrl }}" rel="noopener">Nexify Travel Agency</a>, and I run a clothing business.</p>
+    <p><a class="more-link" href="/about/">Read more about me →</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="contact-h">
+  <div class="wrap-narrow">
+    <div class="cta-card">
+      <h2 id="contact-h">Say hello</h2>
+      <p>Questions about a post, a trip, or just want to connect? I read everything.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <a class="btn btn-ghost" href="/contact/">Send a message</a>
+      </div>
+    </div>
+  </div>
+</section>

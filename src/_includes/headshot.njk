@@ -1,0 +1,4 @@
+<picture>
+  <source type="image/webp" srcset="/assets/img/akil-400.webp 400w, /assets/img/akil-640.webp 640w, /assets/img/akil-960.webp 960w" sizes="{{ sizes or '(max-width: 760px) 80vw, 420px' }}">
+  <img src="/assets/img/akil-640.jpg" alt="Portrait of Ahnaf Akil, smiling, in a dark blazer and checked shirt" width="640" height="858" {% if lazy %}loading="lazy" {% endif %}decoding="async" class="headshot">
+</picture>

@@ -1,0 +1,59 @@
+# Netlify build settings for ahnafakil.com
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Security + caching headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Keep CSS fresh-ish since the filename is not fingerprinted
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+# Canonical host: send www -> apex (only takes effect once the domain is attached)
+[[redirects]]
+  from = "https://www.ahnafakil.com/*"
+  to = "https://ahnafakil.com/:splat"
+  status = 301
+  force = true
+
+# Old URLs from the previous version of the site
+[[redirects]]
+  from = "/blog.html"
+  to = "/blog/"
+  status = 301
+[[redirects]]
+  from = "/about.html"
+  to = "/about/"
+  status = 301
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact/"
+  status = 301
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/projects.html"
+  to = "/about/"
+  status = 301
+[[redirects]]
+  from = "/post.html"
+  to = "/blog/"
+  status = 301
