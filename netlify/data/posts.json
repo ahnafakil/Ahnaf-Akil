@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "sample-post-placeholder",
+    "title": "Sample post: how a post looks on this site",
+    "date": "2026-12-02T14:00:00.000Z",
+    "description": "A placeholder post so you can see the blog layout. Not a real article.",
+    "tags": [
+      "sample"
+    ],
+    "draft": false,
+    "sample": true,
+    "url": "/blog/sample-post-placeholder/"
+  }
+]

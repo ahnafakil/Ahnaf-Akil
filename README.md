@@ -32,7 +32,16 @@ src/
   assets/img/            Headshot (WebP + JPEG), og-default.jpg (1200×630), uploads/ (CMS images)
   static/                favicon.ico/.svg, apple-touch-icon, manifest icons (copied to site root)
   admin/                 Decap CMS (index.html + config.yml)
-tools/                   make-icons.sh (regenerate favicons/OG), check-site.py (link/meta checker)
+  studio/index.njk       /studio/ — private owner dashboard shell (noindex)
+  assets/js/studio.js    Dashboard UI;  studio-mock.js = sample data for "Preview data" mode
+  assets/css/studio.css  Dashboard styles
+netlify/
+  functions/studio.mjs   Private API (/api/studio/*): posts, messages, stats, health — requires Identity login
+  functions/hit.mjs      Page-view counter (/api/hit) → Netlify Blobs
+  functions/uptime-check.mjs  Scheduled every 15 min → Netlify Blobs
+  lib/                   auth (Identity check), Netlify API client, helpers
+  data/posts.json        Post list incl. drafts, regenerated on every build (no post bodies)
+tools/                   make-icons.sh (favicons/OG), check-site.py (link/meta checker), mock-netlify-server.mjs (offline test double)
 eleventy.config.js       Build config, filters, draft handling
 netlify.toml             Build command, headers, redirects
 ```
@@ -77,7 +86,29 @@ Nothing has been pushed or deployed from this folder. To launch:
    - Identity → **Invite users** → invite `aakil18@aol.com`, open the email link, set a password. The link lands on `/#invite_token=…` and the site forwards it to `/admin/`.
    - Netlify lists Git Gateway as *deprecated for new setups* (it still works). If it ever misbehaves, switch `admin/config.yml` to the commented `github` backend, which needs a GitHub OAuth app linked in Netlify (Site configuration → Access & security → OAuth) and writers with push access to the repo.
 5. **Contact form:** Netlify detects the form (`name="contact"`, `data-netlify="true"`, honeypot field) on the first deploy. Then: Forms → contact → **Form notifications → Add notification → Email** → `aakil18@aol.com`. Without that, messages are only saved in the Netlify dashboard. Send one test message after deploy.
-6. **Optional:** set the env var `SITE_URL` in Netlify if the production URL ever differs from `https://ahnafakil.com` (used for canonical links, sitemap and RSS). Submit `https://ahnafakil.com/sitemap.xml` in Google Search Console.
+6. **Studio (private dashboard at `/studio/`):**
+   - Needs step 4 (Identity, invite-only) done; sign in at `/studio/` with the same login as the CMS.
+   - In Netlify: User settings → Applications → **Personal access tokens → New access token**. Netlify tokens are account-wide, so treat it like a password.
+   - Site configuration → Environment variables → add `NETLIFY_API_TOKEN` (that token; scope: Functions/Runtime) and `NETLIFY_SITE_ID` (Site configuration → General → **Project ID**). Optional: `STUDIO_ALLOWED_EMAILS`, `UPTIME_URL`.
+   - Redeploy once so the functions pick up the variables. Netlify Blobs needs no setup. The scheduled `uptime-check` starts running every 15 minutes after the first production deploy (Logs → Functions to confirm).
+   - Until the variables are added, Messages and Health show a short "Connect Netlify" card; Posts and Stats still work.
+7. **Optional:** set the env var `SITE_URL` in Netlify if the production URL ever differs from `https://ahnafakil.com` (used for canonical links, sitemap and RSS). Submit `https://ahnafakil.com/sitemap.xml` in Google Search Console.
+
+## Studio (private dashboard)
+
+`/studio/` is an owner-only dashboard: **Overview**, **Posts** (published/drafts, with "Write a post" → the CMS), **Messages** (contact form), **Stats** (page views) and **Health** (deploys, SSL, uptime). `/studio/` and `/admin/` link to each other.
+
+- **Sign-in:** Netlify Identity (same invite-only login as the CMS). Every call to `/api/studio/*` is checked server-side; the browser's Identity token is verified with the site's Identity service, so a request without a valid login gets `401`. Optional extra lock: set `STUDIO_ALLOWED_EMAILS` (comma-separated) to allow only specific addresses.
+- **Netlify API access stays on the server:** `NETLIFY_API_TOKEN` is only read inside Netlify Functions and is never sent to the browser.
+- **Visitor stats:** public pages send a tiny beacon (`/api/hit`) that adds 1 to a daily counter per page in Netlify Blobs. No cookies, no IP/user-agent stored, skipped for Do Not Track / Global Privacy Control, only counts our own page paths. (Counts are approximate; they ignore bots and privacy-opt-outs.)
+- **Uptime:** `uptime-check` runs every 15 min, requests `https://ahnafakil.com` (override with `UPTIME_URL`), and stores up/down + response time in Blobs for 35 days. Scheduled functions only run on the published production deploy.
+- **Messages:** read from the Netlify Forms API (form `contact`). Read/unread is stored in Blobs (the Forms API has no read flag); nothing is deleted from Netlify. IP addresses are not passed to the browser.
+- **Posts list:** generated at build time from `src/posts/*.md` (including drafts), so it updates after each deploy.
+
+### Preview the Studio locally
+
+- Static preview with sample data: serve `_site/` and open `/studio/?demo=1` (a yellow "Preview data" banner shows; nothing real is shown). The sign-in screen has a "Preview with sample data" link on localhost.
+- Functions locally: `npx netlify-cli dev` (needs `npm run build` first). To exercise the Studio API without a deployed site, run `node tools/mock-netlify-server.mjs` and start dev with `IDENTITY_URL=http://localhost:9100/identity NETLIFY_API_BASE=http://localhost:9100/api/v1 NETLIFY_API_TOKEN=t NETLIFY_SITE_ID=S`, then call `/api/studio/...` with `Authorization: Bearer testtoken`. (These two override variables are for local testing only; leave them unset in Netlify.)
 
 ## Design notes
 

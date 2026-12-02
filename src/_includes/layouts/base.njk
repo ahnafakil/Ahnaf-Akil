@@ -92,5 +92,16 @@
     location.replace("/admin/" + location.hash);
   }
 </script>
+{% if not noindex %}
+{# Privacy-friendly page-view counter: adds 1 to a daily count for this page. No cookies, no personal data. Skipped when Do Not Track / Global Privacy Control is on. #}
+<script>
+  (function () {
+    try {
+      if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl || navigator.webdriver) return;
+      navigator.sendBeacon("/api/hit", new Blob([JSON.stringify({ p: location.pathname })], { type: "text/plain" }));
+    } catch (e) {}
+  })();
+</script>
+{% endif %}
 </body>
 </html>

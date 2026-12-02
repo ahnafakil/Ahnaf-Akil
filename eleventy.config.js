@@ -1,4 +1,8 @@
 // Eleventy config — Markdown posts in src/posts become pages at /blog/<slug>/
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+
 const TZ = "America/Detroit";
 
 // Drafts (draft: true in front matter) are shown while running `npm start`
@@ -17,6 +21,32 @@ export default function (eleventyConfig) {
   // Skip drafts entirely (no page, not in lists, feed or sitemap) unless running `npm start`
   eleventyConfig.addPreprocessor("drafts", "*", (data) => {
     if (data.draft && !showDrafts) return false;
+  });
+
+  // Studio needs to know about drafts too, but drafts are never built into pages.
+  // Before each build, write a small list of every post (no bodies) for the private Studio API.
+  eleventyConfig.on("eleventy.before", () => {
+    const dir = "src/posts";
+    const list = fs
+      .readdirSync(dir)
+      .filter((f) => f.endsWith(".md"))
+      .map((f) => {
+        const { data } = matter(fs.readFileSync(path.join(dir, f), "utf8"));
+        const slug = f.replace(/\.md$/, "");
+        return {
+          slug,
+          title: data.title || slug,
+          date: new Date(data.date || fs.statSync(path.join(dir, f)).mtime).toISOString(),
+          description: data.description || "",
+          tags: data.tags || [],
+          draft: Boolean(data.draft),
+          sample: Boolean(data.sample),
+          url: `/blog/${slug}/`,
+        };
+      })
+      .sort((a, b) => b.date.localeCompare(a.date));
+    fs.mkdirSync("netlify/data", { recursive: true });
+    fs.writeFileSync("netlify/data/posts.json", JSON.stringify(list, null, 2));
   });
 
   // ---- Collections ----

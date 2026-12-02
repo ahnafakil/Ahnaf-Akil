@@ -21,9 +21,29 @@
 
 # Keep CSS fresh-ish since the filename is not fingerprinted
 [[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
   for = "/assets/css/*"
   [headers.values]
     Cache-Control = "public, max-age=3600, must-revalidate"
+
+# Private dashboard: never indexed, never cached
+[[headers]]
+  for = "/studio/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/api/studio/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[functions]
+  node_bundler = "esbuild"
 
 # Canonical host: send www -> apex (only takes effect once the domain is attached)
 [[redirects]]
