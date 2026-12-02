@@ -174,7 +174,8 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 760px) {
   .shell { grid-template-columns: minmax(0, 1fr); background: var(--bg); }
   .side { position: static; height: auto; flex-direction: column; padding: 14px 16px 10px; border-right: 0; border-bottom: 1px solid var(--line); }
-  .wordmark { margin-bottom: 10px; display: flex; gap: 10px; align-items: baseline; }
+  .wordmark { margin-bottom: 10px; display: flex; flex-direction: row; gap: 10px; align-items: center; }
+  .wordmark .logo-mark { width: 28px; height: 28px; margin-bottom: 0; }
   .nav { flex-direction: row; flex-wrap: wrap; gap: 4px; padding-bottom: 6px; }
   .nav a { white-space: nowrap; gap: 8px; padding: 6px 12px; }
   .side-foot { margin-top: 8px; flex-direction: row; display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0 2px; }
@@ -192,9 +193,10 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .wordmark { display: flex; flex-direction: column; }
-.wordmark .sparkle { width: 10px; height: 10px; margin-bottom: 8px; color: var(--ink); }
-.login-art .wm { display: flex; align-items: center; gap: 10px; }
-.login-art .sparkle { width: 12px; height: 12px; color: var(--on-accent); }
+.wordmark .logo-mark { width: 36px; height: 36px; margin-bottom: 10px; color: var(--ink); }
+.login-art .wm { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.login-art .logo-mark { width: 80px; height: 80px; color: var(--on-accent); }
+.login-art .wm span { letter-spacing: .22em; }
 
 /* ---- Composer ---- */
 .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }

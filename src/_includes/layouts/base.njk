@@ -36,7 +36,7 @@
 {% if site.twitterHandle %}<meta name="twitter:site" content="{{ site.twitterHandle }}">{% endif %}
 
 <link rel="alternate" type="application/rss+xml" title="{{ site.name }} — Blog" href="/feed.xml">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -53,7 +53,7 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="{{ site.name }} — home">{% set class = "sparkle-sm" %}{% include "sparkle.njk" %}{{ site.name }}</a>
+    <a class="brand" href="/" aria-label="{{ site.name }} — home">{% include "logo-mark.njk" %}<span class="brand-name">{{ site.name }}</span></a>
     <nav aria-label="Primary">
       <ul class="nav-links">
         <li><a href="/"{% if isHome %} aria-current="page"{% endif %}>Home</a></li>
@@ -74,7 +74,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <p class="footer-brand">{{ site.name }}</p>
+      <p class="footer-brand">{% set class = "logo-sm" %}{% include "logo-mark.njk" %}<span>{{ site.name }}</span></p>
       <p class="footer-note">Troy, Michigan · Bangla &amp; English</p>
     </div>
     <ul class="footer-links">

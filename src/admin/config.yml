@@ -21,7 +21,7 @@ public_folder: "/assets/img/uploads"     # how they are addressed on the website
 
 site_url: https://ahnafakil.com
 display_url: https://ahnafakil.com
-logo_url: https://ahnafakil.com/assets/img/akil-400.webp
+logo_url: https://ahnafakil.com/assets/img/logo-cms.png
 
 collections:
   - name: "posts"
