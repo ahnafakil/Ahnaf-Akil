@@ -113,7 +113,7 @@ Nothing has been pushed or deployed from this folder. To launch:
 ## Design notes
 
 - Palette: Charcoal Silk `#3F3F44` and Vanilla Bean `#F5F1E8`. Vanilla is the page background; charcoal is text, buttons, the active nav pill, the footer and other dark sections. Borders, muted text, cards and hover states are tints and shades of those two only (no third brand hue). Studio keeps muted green / red / gold only for status (live, failed, preview).
-- Fonts: Bodoni Moda (headings — a high-contrast didone close to the brand swatch; 400, 600, and 400 italic, with `display=swap`) + Jost (body and UI — a geometric sans at 400/500/600, not the thin cuts).
+- Fonts: Playfair Display (headings — a sturdy didone at 500/600 and 600 italic, chosen over Bodoni Moda so hairlines stay readable on screen) + Jost (body and UI at 400/500/600). Body is 18px on desktop and 17px on mobile, with line-height 1.65. Nav, buttons, meta, tags and footer text are at least 15px and weight 500. Body text is charcoal `#2F2F33`; muted text is no lighter than `#4A4A4E`.
 - A small four-point sparkle (inline SVG) sits next to the site wordmark, the home-page headline, and the Studio wordmark.
 - All text/background pairs are WCAG AA (≥ 4.5:1); the exact ratios are in the comments at the top of `main.css`. axe-core reports no violations on any page.
 - No JavaScript is needed for any content. The only inline script forwards Netlify Identity invite links to `/admin/`.
