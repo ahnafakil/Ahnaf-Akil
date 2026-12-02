@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+title: Thoughts
+description: "Short posts, quotes and little sentences from Ahnaf Akil. Newest first."
+permalink: /thoughts/
+---
+<section class="page-head">
+  <div class="wrap-narrow">
+    <p class="eyebrow">{% set class = "sparkle-sm" %}{% include "sparkle.njk" %}Thoughts</p>
+    <h1>Small posts</h1>
+    <p class="lead">Little sentences, quotes and half-formed ideas — the short stuff that doesn’t need a whole post. <a href="/blog/">Longer writing is on the blog.</a></p>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap-narrow">
+    <div class="thought-feed">
+      {% for t in collections.thoughts %}{% include "thought-item.njk" %}{% else %}
+      <p class="empty">No thoughts yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>

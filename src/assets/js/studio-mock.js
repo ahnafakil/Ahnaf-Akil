@@ -66,5 +66,10 @@ export function mock(path, opts = {}) {
   }
   if (path === "stats") return wait({ series, total30, total7: series.slice(-7).reduce((a, d) => a + d.views, 0), today: series[29].views, topPosts, topPages });
   if (path === "health") return wait(health);
+  if (path === "compose") return wait({ configured: true });
+  if (path === "publish") {
+    const b = JSON.parse(opts.body);
+    return wait({ ok: true, demo: true, kind: b.mode, draft: Boolean(b.draft), url: { thought: "/thoughts/", post: "/blog/", photo: "/photos/" }[b.mode] });
+  }
   return Promise.reject(new Error("not found"));
 }

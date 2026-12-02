@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+---
+{% set prev = collections.thoughts | getNextCollectionItem(page) %}
+{% set next = collections.thoughts | getPreviousCollectionItem(page) %}
+<section class="section section-tight">
+  <div class="wrap-narrow">
+    <p class="back-link"><a href="/thoughts/">← All thoughts</a></p>
+    <h1 class="thought-h1">{% if quote %}A quote{% else %}A thought{% endif %}</h1>
+    {% set t = { url: page.url, date: page.date, data: { quote: quote, attribution: attribution, sample: sample, draft: draft }, templateContent: content } %}
+    {% set single = true %}
+    {% include "thought-item.njk" %}
+    <nav class="post-nav" aria-label="More thoughts">
+      {% if prev %}<a class="post-nav-link" href="{{ prev.url }}" rel="prev"><span>← Newer</span>{{ prev.date | dateDisplay }}</a>{% else %}<span></span>{% endif %}
+      {% if next %}<a class="post-nav-link post-nav-next" href="{{ next.url }}" rel="next"><span>Older →</span>{{ next.date | dateDisplay }}</a>{% else %}<span></span>{% endif %}
+    </nav>
+  </div>
+</section>

@@ -44,7 +44,21 @@ structuredData:
   </div>
 </section>
 
-<section class="section section-tint" aria-labelledby="about-h">
+{% if collections.thoughts.length %}
+<section class="section section-tint" aria-labelledby="thoughts-h">
+  <div class="wrap-narrow">
+    <div class="section-head">
+      <h2 id="thoughts-h">Recent thoughts</h2>
+      <a class="more-link" href="/thoughts/">All thoughts →</a>
+    </div>
+    <div class="thought-feed">
+      {% for t in collections.thoughts | limit(3) %}{% include "thought-item.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="about-h">
   <div class="wrap-narrow">
     <h2 id="about-h">About</h2>
     <p class="lead">I’m Ahnaf Akil, based in Troy, Michigan. I speak Bangla and English.</p>

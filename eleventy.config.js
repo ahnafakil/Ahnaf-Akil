@@ -57,6 +57,13 @@ export default function (eleventyConfig) {
       .sort((a, b) => b.date - a.date)
   );
 
+  eleventyConfig.addCollection("thoughts", (api) =>
+    api
+      .getFilteredByGlob("src/thoughts/*.md")
+      .filter((p) => showDrafts || !p.data.draft)
+      .sort((a, b) => b.date - a.date)
+  );
+
   eleventyConfig.addCollection("tagList", (api) => {
     const counts = new Map();
     api

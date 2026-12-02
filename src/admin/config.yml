@@ -42,3 +42,48 @@ collections:
       - { label: "Tags", name: "tags", widget: "list", required: false, hint: "Optional. Add a word and press enter, e.g. travel." }
       - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false, hint: "Turn on to keep the post off the site until it's ready." }
       - { label: "Body", name: "body", widget: "markdown" }
+
+  # Short posts shown on /thoughts/ and the home page. The text is the file body; no title needed.
+  - name: "thoughts"
+    label: "Thoughts"
+    label_singular: "Thought"
+    folder: "src/thoughts"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{date | date('YYYY-MM-DD')}} — {{body | truncate(70)}}"
+    sortable_fields: ["date"]
+    fields:
+      - { label: "Thought", name: "body", widget: "text", hint: "A short post, a quote, a little sentence. Markdown works: *italic*, **bold**, [links](https://example.com)." }
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ssZ", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
+      - { label: "Style as a quote", name: "quote", widget: "boolean", default: false, required: false }
+      - { label: "Who said it", name: "attribution", widget: "string", required: false, hint: "Optional. Shown under a quote, e.g. Maya Angelou." }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false, hint: "Turn on to keep it off the site." }
+
+  # Pictures shown on /photos/. Originals are kept in src/photos/images and never published as-is;
+  # the build makes resized WebP copies (400/800/1600 px wide).
+  - name: "photos"
+    label: "Photos"
+    label_singular: "Photo post"
+    folder: "src/photos"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}{{second}}"
+    media_folder: "/src/photos/images"
+    public_folder: "/photos/images"
+    summary: "{{date | date('YYYY-MM-DD')}} — {{caption}}"
+    sortable_fields: ["date"]
+    fields:
+      - label: "Photos"
+        name: "images"
+        widget: "list"
+        min: 1
+        hint: "Add one or more pictures. Any size works; the site makes small copies automatically."
+        fields:
+          - { label: "Image", name: "image", widget: "image", choose_url: false }
+          - { label: "Describe it", name: "alt", widget: "string", required: false, hint: "For screen readers and when the image can't load. One short sentence." }
+      - { label: "Caption", name: "caption", widget: "text", required: false, hint: "Optional. Applies to all pictures in this post." }
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ssZ", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }

@@ -4,12 +4,16 @@
 //   GET  messages  contact-form submissions (Netlify Forms API) + read/unread state
 //   POST messages/read   { ids: [...], read: true|false }
 //   GET  stats     page views from the Blobs counter
+//   GET  compose   whether publishing (GitHub) is set up
+//   POST publish   { mode: "thought"|"post"|"photo", ... } -> one commit to the repo (Netlify then rebuilds)
 //   GET  health    site, deploys, SSL (Netlify API) + uptime history (Blobs)
 import { getStore } from "@netlify/blobs";
 import posts from "../data/posts.json" with { type: "json" };
 import { requireUser } from "../lib/auth.mjs";
 import { apiConfig, nf } from "../lib/netlify-api.mjs";
 import { json, lastDays, updateJSON } from "../lib/util.mjs";
+import { buildPublish, ValidationError } from "../lib/publish.mjs";
+import { commitFiles, githubConfig } from "../lib/github.mjs";
 
 const CONTACT_FORM = "contact";
 
@@ -24,14 +28,32 @@ export default async (req, context) => {
     if (req.method === "POST" && route === "messages/read") return json(await markRead(req));
     if (req.method === "GET" && route === "stats") return json(await stats());
     if (req.method === "GET" && route === "health") return json(await health(context));
+    if (req.method === "GET" && route === "compose") return json({ configured: githubConfig().configured });
+    if (req.method === "POST" && route === "publish") return await publish(req);
     return json({ error: "not found" }, 404);
   } catch (err) {
     console.error("studio error", route, err?.message);
-    return json({ error: "Something went wrong talking to Netlify.", detail: err?.message }, 502);
+    return json({ error: "Something went wrong talking to Netlify or GitHub.", detail: err?.message }, 502);
   }
 };
 
 export const config = { path: "/api/studio/*" };
+
+// ---------- publish ----------
+async function publish(req) {
+  const cfg = githubConfig();
+  if (!cfg.configured) return json({ configured: false, error: "Publishing is not set up yet." }, 503);
+  if (Number(req.headers.get("content-length") || 0) > 5_800_000) return json({ error: "That is too much to send at once." }, 413);
+  let body;
+  try { body = await req.json(); } catch { return json({ error: "Could not read that request." }, 400); }
+  let built;
+  try { built = buildPublish(body); } catch (err) {
+    if (err instanceof ValidationError) return json({ error: err.message }, 400);
+    throw err;
+  }
+  const commit = await commitFiles(cfg, built.files, built.message);
+  return json({ ok: true, kind: built.kind, draft: Boolean(built.draft), url: built.url, commitUrl: commit.url, files: built.files.map((f) => f.path) });
+}
 
 // ---------- messages ----------
 async function readIds() {

@@ -21,6 +21,12 @@ src/
   contact/index.njk      Contact page (Netlify Form)  + contact/thanks.njk
   blog/index.njk         /blog/ — all posts
   blog/tags.njk          /blog/tags/<tag>/ — one page per tag
+  thoughts.njk           /thoughts/ — X-style feed of short posts
+  thoughts/*.md          One thought per file (body = the text; optional quote: true + attribution)
+  thoughts/thoughts.11tydata.js  Each file becomes /thoughts/<slug>/ (permalink page)
+  photos.njk             /photos/ — masonry gallery + lightbox (assets/js/lightbox.js)
+  photos/*.md            One photo post per file (images list + optional caption); originals in photos/images/
+  _data/photos.js        Builds resized WebP copies (400/800/1600 px) of every photo with @11ty/eleventy-img
   posts/*.md             The blog posts (one Markdown file each)
   posts/posts.11tydata.js  Post layout, URLs, social-preview + schema.org data
   feed.njk               /feed.xml (RSS)    sitemap.njk → /sitemap.xml    robots.njk → /robots.txt
@@ -33,13 +39,14 @@ src/
   static/                favicon.ico/.svg, apple-touch-icon, manifest icons (copied to site root)
   admin/                 Decap CMS (index.html + config.yml)
   studio/index.njk       /studio/ — private owner dashboard shell (noindex)
+  assets/js/studio-compose.js  The composer: Thought / Blog post / Photo
   assets/js/studio.js    Dashboard UI;  studio-mock.js = sample data for "Preview data" mode
   assets/css/studio.css  Dashboard styles
 netlify/
   functions/studio.mjs   Private API (/api/studio/*): posts, messages, stats, health — requires Identity login
   functions/hit.mjs      Page-view counter (/api/hit) → Netlify Blobs
   functions/uptime-check.mjs  Scheduled every 15 min → Netlify Blobs
-  lib/                   auth (Identity check), Netlify API client, helpers
+  lib/                   auth (Identity check), Netlify API client, helpers; publish.mjs (composer → repo files) + github.mjs (one-commit publish)
   data/posts.json        Post list incl. drafts, regenerated on every build (no post bodies)
 tools/                   make-icons.sh (favicons/OG), check-site.py (link/meta checker), mock-netlify-server.mjs (offline test double)
 eleventy.config.js       Build config, filters, draft handling
@@ -96,7 +103,7 @@ Nothing has been pushed or deployed from this folder. To launch:
 
 ## Studio (private dashboard)
 
-`/studio/` is an owner-only dashboard: **Overview**, **Posts** (published/drafts, with "Write a post" → the CMS), **Messages** (contact form), **Stats** (page views) and **Health** (deploys, SSL, uptime). `/studio/` and `/admin/` link to each other.
+`/studio/` is an owner-only dashboard: **Overview**, **Compose** (post a Thought, Blog post or Photo), **Posts** (published/drafts), **Messages** (contact form), **Stats** (page views) and **Health** (deploys, SSL, uptime). `/studio/` and `/admin/` link to each other.
 
 - **Sign-in:** Netlify Identity (same invite-only login as the CMS). Every call to `/api/studio/*` is checked server-side; the browser's Identity token is verified with the site's Identity service, so a request without a valid login gets `401`. Optional extra lock: set `STUDIO_ALLOWED_EMAILS` (comma-separated) to allow only specific addresses.
 - **Netlify API access stays on the server:** `NETLIFY_API_TOKEN` is only read inside Netlify Functions and is never sent to the browser.
@@ -104,6 +111,16 @@ Nothing has been pushed or deployed from this folder. To launch:
 - **Uptime:** `uptime-check` runs every 15 min, requests `https://ahnafakil.com` (override with `UPTIME_URL`), and stores up/down + response time in Blobs for 35 days. Scheduled functions only run on the published production deploy.
 - **Messages:** read from the Netlify Forms API (form `contact`). Read/unread is stored in Blobs (the Forms API has no read flag); nothing is deleted from Netlify. IP addresses are not passed to the browser.
 - **Posts list:** generated at build time from `src/posts/*.md` (including drafts), so it updates after each deploy.
+
+### Compose: Thoughts, blog posts and photos
+
+**Compose** has three modes; **Thought** is the default, so a short untitled note lands in `/thoughts/`. A blog post needs a title (the form points you to Thought otherwise).
+
+- **Thought** → `src/thoughts/<date>-<time>-<words>.md` (text, optional "style as a quote" + attribution) → page at `/thoughts/<time>-<words>/`.
+- **Blog post** → `src/posts/<date>-<title>.md` (title, summary, tags, Markdown body, optional draft). For cover images use the full CMS.
+- **Photo** → one or more images + caption → `src/photos/images/…jpg` + `src/photos/<date>-<time>.md`. The browser resizes each picture to ≤2000 px JPEG and drops EXIF/location data before upload (about 4 MB per post max). The build then makes 400/800/1600 px WebP copies; the originals in `src/photos/images/` are never published.
+- **How it saves:** `POST /api/studio/publish` (Identity-checked) commits the files to GitHub in **one commit** using the Git Data API, so a 6-photo post triggers a single Netlify deploy; the new content is live about a minute later. Needs these env vars in Netlify (server only): `GITHUB_TOKEN` (fine-grained token, *Contents: Read and write* on this repo only), `GITHUB_REPO` (`owner/name`), optional `GITHUB_BRANCH` (default `main`). Until they are set, Compose shows a setup card and the Post button is disabled.
+- The same three kinds of content are also editable in the CMS (`/admin/`): **Blog posts**, **Thoughts**, **Photos**.
 
 ### Preview the Studio locally
 

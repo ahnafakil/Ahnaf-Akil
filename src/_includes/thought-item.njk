@@ -1,0 +1,20 @@
+{# One thought, X-style. Expects `t` (a collection item). Set `single` for the permalink page. #}
+<article class="thought{% if t.data.quote %} thought-quote{% endif %}{% if single %} thought-single{% endif %}">
+  <div class="thought-avatar" aria-hidden="true">{% set sizes = '48px' %}{% set lazy = true %}{% include "headshot.njk" %}</div>
+  <div class="thought-main">
+    <p class="thought-head">
+      <strong class="thought-name">Ahnaf Akil</strong>
+      <a class="thought-date" href="{{ t.url }}" aria-label="Permalink to this thought, posted {{ t.date | dateDisplay }}"><time datetime="{{ t.date | dateIso }}">{{ t.date | dateDisplay }}</time></a>
+      {% if t.data.sample %}<span class="badge badge-sample">Sample</span>{% endif %}
+      {% if t.data.draft %}<span class="badge badge-draft">Draft</span>{% endif %}
+    </p>
+    {% if t.data.quote %}
+    <figure class="thought-quote-body">
+      <blockquote class="thought-text prose">{{ t.templateContent | safe }}</blockquote>
+      {% if t.data.attribution %}<figcaption>— {{ t.data.attribution }}</figcaption>{% endif %}
+    </figure>
+    {% else %}
+    <div class="thought-text prose">{{ t.templateContent | safe }}</div>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+title: Photos
+description: "Pictures from Ahnaf Akil. Newest first."
+permalink: /photos/
+---
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">{% set class = "sparkle-sm" %}{% include "sparkle.njk" %}Photos</p>
+    <h1>Pictures</h1>
+    <p class="lead">A scrapbook of photos I’ve taken, newest first. Tap a picture to see it larger.</p>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap">
+    {% if photos.tiles.length %}
+    <ul class="photo-grid" id="photo-grid">
+      {% for p in photos.tiles %}
+      <li class="photo">
+        <a class="photo-link" href="{{ p.full }}" data-full="{{ p.full }}" data-w="{{ p.fullWidth }}" data-h="{{ p.fullHeight }}" data-caption="{{ p.caption }}" data-date="{{ p.date | dateDisplay }}" data-alt="{{ p.alt }}">
+          <img src="{{ p.src }}" srcset="{{ p.srcset }}" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.alt }}" loading="{% if loop.index <= 3 %}eager{% else %}lazy{% endif %}" decoding="async">
+        </a>
+        <p class="photo-meta">
+          {% if p.caption %}<span class="photo-caption">{{ p.caption }}</span>{% endif %}
+          <time datetime="{{ p.date | dateIso }}">{{ p.date | dateDisplay }}</time>
+          {% if p.sample %}<span class="badge badge-sample">Sample</span>{% endif %}
+        </p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No photos yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <form method="dialog"><button class="lb-close" aria-label="Close photo viewer">Close ✕</button></form>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">←</button>
+  <figure class="lb-fig">
+    <img id="lb-img" alt="" decoding="async">
+    <figcaption><span id="lb-caption"></span> <span class="lb-date" id="lb-date"></span></figcaption>
+  </figure>
+  <button class="lb-nav lb-next" type="button" aria-label="Next photo">→</button>
+</dialog>
+<script src="/assets/js/lightbox.js" defer></script>

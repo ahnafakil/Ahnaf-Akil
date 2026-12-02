@@ -58,6 +58,8 @@
       <ul class="nav-links">
         <li><a href="/"{% if isHome %} aria-current="page"{% endif %}>Home</a></li>
         <li><a href="/blog/"{% if page.url == '/blog/' or page.url.startsWith('/blog/') %} aria-current="page"{% endif %}>Blog</a></li>
+        <li><a href="/thoughts/"{% if page.url == '/thoughts/' or page.url.startsWith('/thoughts/') %} aria-current="page"{% endif %}>Thoughts</a></li>
+        <li><a href="/photos/"{% if page.url == '/photos/' %} aria-current="page"{% endif %}>Photos</a></li>
         <li><a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
         <li><a href="/contact/"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a></li>
       </ul>
@@ -77,6 +79,8 @@
     </div>
     <ul class="footer-links">
       <li><a href="/blog/">Blog</a></li>
+      <li><a href="/thoughts/">Thoughts</a></li>
+      <li><a href="/photos/">Photos</a></li>
       <li><a href="/feed.xml">RSS</a></li>
       <li><a href="/about/">About</a></li>
       <li><a href="/contact/">Contact</a></li>

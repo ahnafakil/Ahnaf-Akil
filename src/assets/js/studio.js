@@ -2,6 +2,7 @@
 // Data comes from /api/studio/* (Netlify Functions that check the Identity login).
 // With ?demo=1 it uses sample data from studio-mock.js and shows a "Preview data" banner.
 import { mock } from "/assets/js/studio-mock.js";
+import { mountComposer } from "/assets/js/studio-compose.js";
 
 const app = document.getElementById("app");
 const params = new URLSearchParams(location.search);
@@ -11,7 +12,7 @@ const TZ = "America/Detroit";
 
 const state = { user: null, view: "overview", tab: "all", open: new Set(), data: {}, errors: {}, loading: new Set() };
 const VIEWS = [
-  ["overview", "Overview"], ["posts", "Posts"], ["messages", "Messages"], ["stats", "Stats"], ["health", "Health"],
+  ["overview", "Overview"], ["compose", "Compose"], ["posts", "Posts"], ["messages", "Messages"], ["stats", "Stats"], ["health", "Health"],
 ];
 
 // ---------- helpers ----------
@@ -28,7 +29,6 @@ function ago(v) {
   { const d = Math.round(s / 86400); return d === 1 ? "yesterday" : `${d} days ago`; }
 }
 const greeting = () => { const h = new Date().getHours(); return h < 12 ? "Good morning." : h < 18 ? "Good afternoon." : "Good evening."; };
-const NEW_POST = "/admin/#/collections/posts/new";
 const editUrl = (slug) => `/admin/#/collections/posts/entries/${encodeURIComponent(slug)}`;
 
 // ---------- data ----------
@@ -54,7 +54,7 @@ async function load(key, path = key) {
 function loadAll() { ["posts", "messages", "stats", "health"].forEach((k) => load(k)); }
 
 // ---------- auth ----------
-function signedOut() { state.user = null; state.data = {}; render(); }
+function signedOut() { state.user = null; state.composerMounted = false; state.data = {}; render(); }
 function loadWidget() {
   return new Promise((resolve, reject) => {
     const s = document.createElement("script");
@@ -78,6 +78,7 @@ async function boot() {
 
 // ---------- routing ----------
 function route() {
+  state.composerMounted = false;
   const v = location.hash.replace(/^#\/?/, "").split("?")[0] || "overview";
   state.view = VIEWS.some(([k]) => k === v) ? v : "overview";
   render();
@@ -109,8 +110,8 @@ function shell(inner) {
   </div>`;
 }
 const banner = (html, kind = "") => `<div class="banner ${kind}" role="status">${html}</div>`;
-const previewBanner = () => DEMO ? banner("<strong>Preview data.</strong> These are sample numbers so you can see the layout. Real data appears once the site is live and you sign in.", "preview") : "";
-const head = (title, sub, withBtn = true) => `<header class="head"><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${withBtn ? `<a class="btn" href="${NEW_POST}">Write a post</a>` : ""}</header>`;
+const previewBanner = () => DEMO && state.view === "compose" ? banner("<strong>Preview mode.</strong> You can try everything here, but nothing is saved or published.", "preview") : DEMO ? banner("<strong>Preview data.</strong> These are sample numbers so you can see the layout. Real data appears once the site is live and you sign in.", "preview") : "";
+const head = (title, sub, withBtn = true) => `<header class="head"><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${withBtn ? `<a class="btn" href="#/compose">Compose</a>` : ""}</header>`;
 const empty = (title, text) => `<div class="empty"><strong>${esc(title)}</strong>${esc(text)}</div>`;
 const loadingBox = (what) => `<div class="empty">Loading ${esc(what)}…</div>`;
 const errorBox = (what, msg) => `<div class="empty"><strong>Couldn’t load ${esc(what)}</strong>${esc(msg)}</div>`;
@@ -189,6 +190,9 @@ function contextBanner() {
 
 // ---------- views ----------
 const VIEW = {
+  compose() {
+    return `${head("Compose", "Post a thought, write a blog post, or share photos.", false)}${previewBanner()}<div id="composer"></div>`;
+  },
   overview() {
     const { posts, messages, stats, health } = state.data;
     const pub = posts?.posts.filter((p) => !p.draft) || [], drafts = posts?.posts.filter((p) => p.draft) || [];
@@ -222,7 +226,7 @@ const VIEW = {
       const tabs = [["all", "All", posts], ["published", "Published", posts.filter((p) => !p.draft)], ["drafts", "Drafts", posts.filter((p) => p.draft)]];
       const list = tabs.find(([k]) => k === state.tab)[2];
       return `<div class="tabs" role="tablist" aria-label="Filter posts">${tabs.map(([k, l, arr]) => `<button role="tab" data-action="tab" data-tab="${k}" aria-selected="${state.tab === k}">${l}<span class="n">${arr.length}</span></button>`).join("")}</div>
-        <section class="panel">${list.length ? `<ul class="rows">${list.map(postRow).join("")}</ul>` : empty(state.tab === "drafts" ? "No drafts." : "Nothing here yet.", "Use “Write a post” to start one.")}</section>
+        <section class="panel">${list.length ? `<ul class="rows">${list.map(postRow).join("")}</ul>` : empty(state.tab === "drafts" ? "No drafts." : "Nothing here yet.", "Use Compose to write one.")}</section>
         <p class="note">Edit opens the post in the writing screen (CMS). The list updates after each site build.</p>`;
     });
     return `${head("Posts", "Everything you’ve written. Published posts are live; drafts are only visible here.")}${previewBanner()}${body}`;
@@ -316,8 +320,11 @@ function render() {
   if (!state.user) { app.innerHTML = loginScreen(); document.title = "Sign in — Studio"; return; }
   const title = VIEWS.find(([k]) => k === state.view)[1];
   document.title = `${title} — Studio`;
+  // The composer keeps what you're typing, so background data loads must not redraw it.
+  if (state.view === "compose" && state.composerMounted) return;
   const scroll = window.scrollY;
   app.innerHTML = shell(VIEW[state.view]());
+  if (state.view === "compose") { mountComposer(document.getElementById("composer"), { api }); state.composerMounted = true; }
   window.scrollTo(0, scroll);
 }
 
