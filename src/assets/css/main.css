@@ -1,26 +1,29 @@
 /* ahnafakil.com — warm, simple, readable. No JavaScript required. */
 
 :root {
-  /* Colors — every text/background pair below is >= 4.5:1 (WCAG AA). See README "Design notes". */
-  --bg: #fbf6ee;          /* cream page background */
-  --surface: #fffdf9;     /* cards */
-  --tint: #f4e9db;        /* soft sand band */
-  --ink: #2a221d;         /* main text            14.5:1 on bg */
-  --muted: #5b4e44;       /* secondary text       7.5:1 on bg */
-  --accent: #a33d1c;      /* links, buttons       6.0:1 on bg */
-  --accent-dark: #85300f; /* hover                8.0:1 on bg */
-  --on-accent: #ffffff;   /*                      6.5:1 on accent */
-  --line: #e3d5c3;
-  --footer-bg: #2a221d;
-  --footer-text: #eadfd2; /*                      11.9:1 on footer */
-  --sage-bg: #e4ebe0;
-  --sage-text: #2f4a37;   /*                      8.0:1 on sage-bg */
+  /* Brand: Charcoal Silk #3F3F44 + Vanilla Bean #F5F1E8. Every text/background
+     pair below is >= 4.5:1 (WCAG AA). Tints/shades are mixes of these two only. */
+  --bg: #F5F1E8;          /* Vanilla Bean */
+  --surface: #FAF8F4;     /* card: vanilla toward white */
+  --tint: #EAE6DE;        /* slightly darker vanilla (6% charcoal) */
+  --ink: #3F3F44;         /* Charcoal Silk         9.29:1 on bg */
+  --muted: #5A5A5D;       /* 15% toward vanilla    6.10:1 on bg, 5.52:1 on tint */
+  --accent: #3F3F44;      /* no third hue — links/focus use charcoal */
+  --accent-dark: #2F2F33; /* charcoal shade        11.83:1 vanilla on this */
+  --on-accent: #F5F1E8;   /* vanilla on charcoal   9.29:1 */
+  --line: #DFDCD4;        /* 12% charcoal into vanilla */
+  --field-border: #888686; /* 3.21:1 on bg — form controls (WCAG 1.4.11) */
+  --footer-bg: #3F3F44;
+  --footer-text: #F5F1E8; /*                        9.29:1 on footer */
+  --footer-muted: #D1CDC7; /*                       6.61:1 on footer */
+  --tag-bg: #EAE6DE;
+  --tag-text: #3F3F44;    /*                        8.41:1 on tag-bg */
 
-  --serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif: "Bodoni Moda", "Bodoni MT", Didot, "Times New Roman", serif;
+  --sans: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   --radius: 16px;
-  --shadow: 0 1px 2px rgba(42, 34, 29, .06), 0 8px 24px rgba(42, 34, 29, .06);
+  --shadow: 0 1px 2px rgba(63, 63, 68, .06), 0 8px 24px rgba(63, 63, 68, .06);
   --wrap: 1080px;
   --wrap-narrow: 720px;
 }
@@ -48,8 +51,8 @@ ul, ol { padding-left: 1.3em; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: var(--tint); padding: .1em .35em; border-radius: 6px; }
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; margin: 0 0 .5em; color: var(--ink); }
-h1 { font-size: clamp(2.3rem, 5vw + .5rem, 3.75rem); }
-h1 em { font-weight: 400; color: var(--accent); }
+h1 { font-size: clamp(2.3rem, 5vw + .5rem, 3.75rem); font-weight: 400; font-optical-sizing: auto; }
+h1 em { font-weight: 400; font-style: italic; color: var(--ink); }
 h2 { font-size: clamp(1.6rem, 2vw + 1rem, 2.1rem); margin-top: 1.6em; }
 h3, .h3 { font-size: 1.25rem; line-height: 1.3; }
 
@@ -58,8 +61,8 @@ h3, .h3 { font-size: 1.25rem; line-height: 1.3; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .muted { color: var(--muted); }
 
-.skip-link { position: absolute; left: .75rem; top: -4rem; background: var(--ink); color: #fff; padding: .6rem 1rem; border-radius: 8px; z-index: 100; }
-.skip-link:focus { top: .75rem; color: #fff; }
+.skip-link { position: absolute; left: .75rem; top: -4rem; background: var(--ink); color: var(--on-accent); padding: .6rem 1rem; border-radius: 8px; z-index: 100; }
+.skip-link:focus { top: .75rem; color: var(--on-accent); }
 
 /* Header */
 .site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
@@ -69,11 +72,11 @@ h3, .h3 { font-size: 1.25rem; line-height: 1.3; }
 .nav-links { list-style: none; margin: 0; padding: 0; display: flex; gap: .25rem; flex-wrap: wrap; }
 .nav-links a { display: block; padding: .45rem .8rem; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: .98rem; }
 .nav-links a:hover { background: var(--tint); color: var(--ink); }
-.nav-links a[aria-current="page"] { background: var(--tint); color: var(--accent-dark); }
+.nav-links a[aria-current="page"] { background: var(--ink); color: var(--on-accent); }
 
 /* Buttons */
 .btn { display: inline-block; padding: .8rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-family: var(--sans); line-height: 1.2; }
-.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary { background: var(--ink); color: var(--on-accent); }
 .btn-primary:hover { background: var(--accent-dark); color: var(--on-accent); }
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn-ghost:hover { background: var(--ink); color: var(--bg); }
@@ -117,21 +120,21 @@ h3, .h3 { font-size: 1.25rem; line-height: 1.3; }
 
 /* Tags & badges */
 .tag-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
-.tag-list a { display: inline-block; font-size: .85rem; font-weight: 500; padding: .15rem .7rem; border-radius: 999px; background: var(--sage-bg); color: var(--sage-text); text-decoration: none; }
-.tag-list a:hover { background: var(--sage-text); color: #fff; }
+
+.tag-list a:hover { background: var(--ink); color: var(--on-accent); }
 .tag-cloud { margin-top: 1rem; }
 .tag-cloud .count { opacity: .8; font-size: .8em; }
 .badge { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .1rem .55rem; border-radius: 999px; vertical-align: middle; margin-left: .4rem; }
-.badge-sample { background: #fdeccb; color: #6b3b00; border: 1px solid #e6c88a; }
-.badge-draft { background: var(--ink); color: #fff; }
+.badge-sample { background: #EFE6D0; color: #5C4A1C; border: 1px solid #D4C9A8; }
+.badge-draft { background: var(--ink); color: var(--on-accent); }
 
 /* Post page */
 .post { padding: clamp(2rem, 5vw, 4rem) 0 3rem; }
 .post-header { margin-bottom: 2rem; }
 .post-title { font-size: clamp(2rem, 4vw + .5rem, 3rem); margin-bottom: .4em; }
 .post-lede { font-size: 1.25rem; line-height: 1.55; color: var(--muted); }
-.notice { background: #fff6e0; border: 1px solid #e6c88a; color: #4a3200; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 2rem; font-size: .98rem; }
-.notice code { background: #f7e4b8; }
+.notice { background: #EFE6D0; border: 1px solid #D4C9A8; color: #5C4A1C; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 2rem; font-size: .98rem; }
+.notice code { background: #E6DCC0; color: #5C4A1C; }
 .post-cover { margin: 0 0 2rem; }
 .post-cover img { width: 100%; border-radius: var(--radius); }
 .prose { font-size: 1.125rem; line-height: 1.8; }
@@ -173,19 +176,19 @@ h3, .h3 { font-size: 1.25rem; line-height: 1.3; }
 .form { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.25rem, 4vw, 2rem); box-shadow: var(--shadow); }
 .field { margin-bottom: 1.1rem; }
 .field label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .35rem; }
-.field input, .field textarea { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1.5px solid #8c7b6c; border-radius: 12px; padding: .75rem .9rem; }
+.field input, .field textarea { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1.5px solid var(--field-border); border-radius: 12px; padding: .75rem .9rem; }
 .field input:focus, .field textarea:focus { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
 .field textarea { resize: vertical; min-height: 9rem; }
 
 /* Footer */
 .site-footer { background: var(--footer-bg); color: var(--footer-text); padding: 2.5rem 0; margin-top: 2rem; }
 .footer-inner { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem 2rem; align-items: start; }
-.footer-brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: #fff; margin: 0; }
-.footer-note { margin: .2rem 0 0; font-size: .95rem; }
+.footer-brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--footer-text); margin: 0; }
+.footer-note { margin: .2rem 0 0; font-size: .95rem; color: var(--footer-muted); }
 .footer-links { list-style: none; margin: 0; padding: 0; display: flex; gap: .4rem 1.25rem; flex-wrap: wrap; justify-content: flex-end; }
 .site-footer a { color: var(--footer-text); }
 .site-footer a:hover { color: #fff; }
-.footer-copy { grid-column: 1 / -1; margin: 0; font-size: .9rem; border-top: 1px solid rgba(234, 223, 210, .25); padding-top: 1rem; }
+.footer-copy { grid-column: 1 / -1; margin: 0; font-size: .9rem; color: var(--footer-muted); border-top: 1px solid rgba(245, 241, 232, .22); padding-top: 1rem; }
 
 /* Mobile */
 @media (max-width: 760px) {
@@ -208,3 +211,11 @@ h3, .h3 { font-size: 1.25rem; line-height: 1.3; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .about-body { max-width: 760px; }
+
+/* Four-point sparkle motif from the brand swatch */
+.sparkle { display: inline-block; vertical-align: middle; color: var(--ink); flex: 0 0 auto; }
+.sparkle-sm { width: 12px; height: 12px; }
+.sparkle-md { width: 16px; height: 16px; }
+.brand { display: inline-flex; align-items: center; gap: .45rem; }
+.eyebrow { display: inline-flex; align-items: center; gap: .55rem; }
+.hero-text .eyebrow .sparkle { width: 10px; height: 10px; }

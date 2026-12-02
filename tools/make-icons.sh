@@ -12,7 +12,7 @@ big=Image.open('/tmp/icon512.png').convert('RGBA')
 big.save(o+'icon-512.png',optimize=True)
 big.resize((192,192),Image.LANCZOS).save(o+'icon-192.png',optimize=True)
 # apple touch icon: opaque, full-bleed
-bg=Image.new('RGB',(512,512),'#a33d1c'); bg.paste(big,(0,0),big)
+bg=Image.new('RGB',(512,512),'#3F3F44'); bg.paste(big,(0,0),big)
 bg.resize((180,180),Image.LANCZOS).save(o+'apple-touch-icon.png',optimize=True)
 big.save(o+'favicon.ico',sizes=[(16,16),(32,32),(48,48)])
 og=Image.open('/tmp/og.png').convert('RGB').resize((1200,630),Image.LANCZOS)

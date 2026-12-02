@@ -96,7 +96,7 @@ function shell(inner) {
   }).join("");
   return `<div class="shell">
     <aside class="side">
-      <a class="wordmark" href="#/overview" aria-label="Studio home"><b>AHNAF AKIL</b><span>STUDIO</span></a>
+      <a class="wordmark" href="#/overview" aria-label="Studio home"><svg class="sparkle" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.2 L13.15 10.85 L22.8 12 L13.15 13.15 L12 22.8 L10.85 13.15 L1.2 12 L10.85 10.85 Z"/></svg><b>AHNAF AKIL</b><span>STUDIO</span></a>
       <nav class="nav" aria-label="Studio">${nav}</nav>
       <div class="side-foot">
         <a href="/" target="_blank" rel="noopener">View site ↗</a>
@@ -131,7 +131,7 @@ function sparkline(series) {
   const max = Math.max(1, ...series.map((d) => d.views));
   const w = 200, h = 28, step = w / (series.length - 1);
   const pts = series.map((d, i) => `${(i * step).toFixed(1)},${(h - 2 - (d.views / max) * (h - 6)).toFixed(1)}`).join(" ");
-  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Daily views, last 30 days"><polyline points="${pts}" fill="none" stroke="#a33d1c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Daily views, last 30 days"><polyline points="${pts}" fill="none" stroke="#3F3F44" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
 const kpi = (label, value, sub = "", extra = "") => `<div class="kpi"><div class="label">${esc(label)}</div><div class="value">${value}</div>${sub ? `<div class="sub">${sub}</div>` : ""}${extra}</div>`;
 
@@ -302,7 +302,7 @@ function uptimePanel(up) {
 // ---------- render ----------
 function loginScreen() {
   return `<main class="login">
-    <div class="login-art"><div class="wm">AHNAF AKIL</div><h2>The studio behind the writing.</h2><a href="/">← Back to the site</a></div>
+    <div class="login-art"><div class="wm"><svg class="sparkle" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.2 L13.15 10.85 L22.8 12 L13.15 13.15 L12 22.8 L10.85 13.15 L1.2 12 L10.85 10.85 Z"/></svg>AHNAF AKIL</div><h2>The studio behind the writing.</h2><a href="/">← Back to the site</a></div>
     <div class="login-form"><div class="login-box">
       <div class="eyebrow">STUDIO</div><h1>Sign in</h1>
       <p>For the site owner. There is no public sign-up; access is by invitation.</p>

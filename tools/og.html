@@ -1,13 +1,38 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Bodoni Moda"; src: url("/usr/share/fonts/truetype/sand-box/google/Bodoni Moda/BodoniModa-VariableFont_opsz,wght.ttf") format("truetype"); font-weight: 400 700; }
+@font-face { font-family: "Bodoni Moda"; src: url("/usr/share/fonts/truetype/sand-box/google/Bodoni Moda/BodoniModa-Italic-VariableFont_opsz,wght.ttf") format("truetype"); font-weight: 400 700; font-style: italic; }
+@font-face { font-family: "Jost"; src: url("/usr/share/fonts/truetype/sand-box/google/Jost/Jost-VariableFont_wght.ttf") format("truetype"); font-weight: 100 900; }
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;background:#fbf6ee;font-family:"Inter",system-ui,sans-serif;color:#2a221d;position:relative;overflow:hidden}
-.band{position:absolute;right:0;top:0;bottom:0;width:470px;background:#f4e9db}
-.photo{position:absolute;right:90px;top:70px;width:340px;height:490px;border-radius:170px 170px 28px 28px;overflow:hidden;box-shadow:0 12px 40px rgba(42,34,29,.18)}
+body{width:1200px;height:630px;background:#F5F1E8;font-family:"Jost",system-ui,sans-serif;color:#3F3F44;position:relative;overflow:hidden}
+.left{position:absolute;left:0;top:0;bottom:0;width:620px;background:#3F3F44;color:#F5F1E8;padding:72px 70px;display:flex;flex-direction:column;justify-content:center}
+.sparkle{position:absolute;color:#F5F1E8}
+.s1{left:70px;top:54px;width:16px;height:16px}
+.s2{left:560px;top:70px;width:11px;height:11px;opacity:.7}
+.s3{left:86px;bottom:58px;width:10px;height:10px;opacity:.7}
+.eyebrow{font-size:20px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#D1CDC7;margin-bottom:28px}
+h1{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-size:108px;line-height:.95;letter-spacing:-.02em}
+.sub{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-size:36px;margin-top:22px;color:#F5F1E8}
+.url{margin-top:40px;font-size:22px;font-weight:500;letter-spacing:.08em;color:#D1CDC7}
+.right{position:absolute;right:0;top:0;bottom:0;width:580px;background:#F5F1E8}
+.photo{position:absolute;right:80px;top:70px;width:340px;height:490px;border-radius:170px 170px 28px 28px;overflow:hidden;box-shadow:0 12px 40px rgba(63,63,68,.22)}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
-.text{position:absolute;left:80px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5b4e44;margin-bottom:28px}
-h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:112px;line-height:1;letter-spacing:-.02em}
-.sub{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:46px;color:#a33d1c;margin-top:26px}
-.url{margin-top:48px;font-size:28px;font-weight:600;color:#5b4e44}
-</style></head><body><div class="band"></div><div class="photo"><img src="../src/assets/img/akil-960.webp"></div>
-<div class="text"><div class="eyebrow">Personal site &amp; blog</div><h1>Ahnaf<br>Akil</h1><div class="sub">Writing from Troy, Michigan</div><div class="url">ahnafakil.com</div></div></body></html>
+</style>
+</head>
+<body>
+<svg class="sparkle s1" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.2 L13.15 10.85 L22.8 12 L13.15 13.15 L12 22.8 L10.85 13.15 L1.2 12 L10.85 10.85 Z"/></svg>
+<svg class="sparkle s2" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.2 L13.15 10.85 L22.8 12 L13.15 13.15 L12 22.8 L10.85 13.15 L1.2 12 L10.85 10.85 Z"/></svg>
+<svg class="sparkle s3" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.2 L13.15 10.85 L22.8 12 L13.15 13.15 L12 22.8 L10.85 13.15 L1.2 12 L10.85 10.85 Z"/></svg>
+<div class="left">
+  <div class="eyebrow">Personal site &amp; blog</div>
+  <h1>Ahnaf<br>Akil</h1>
+  <div class="sub">Writing from Troy, Michigan</div>
+  <div class="url">ahnafakil.com</div>
+</div>
+<div class="right"></div>
+<div class="photo"><img src="../src/assets/img/akil-960.webp"></div>
+</body>
+</html>

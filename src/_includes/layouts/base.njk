@@ -11,7 +11,7 @@
 <meta name="description" content="{{ pageDesc }}">
 <link rel="canonical" href="{{ canonical }}">
 {% if noindex %}<meta name="robots" content="noindex">{% endif %}
-<meta name="theme-color" content="#FBF6EE">
+<meta name="theme-color" content="#F5F1E8">
 <meta name="author" content="{{ site.name }}">
 
 <meta property="og:site_name" content="{{ site.name }}">
@@ -43,7 +43,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/css/main.css">
 {% block head %}{% endblock %}
 {% if structuredData %}<script type="application/ld+json">{{ structuredData | dump | safe }}</script>{% endif %}
@@ -53,7 +53,7 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="{{ site.name }} — home">{{ site.name }}</a>
+    <a class="brand" href="/" aria-label="{{ site.name }} — home">{% set class = "sparkle-sm" %}{% include "sparkle.njk" %}{{ site.name }}</a>
     <nav aria-label="Primary">
       <ul class="nav-links">
         <li><a href="/"{% if isHome %} aria-current="page"{% endif %}>Home</a></li>

@@ -112,7 +112,9 @@ Nothing has been pushed or deployed from this folder. To launch:
 
 ## Design notes
 
-- Fonts: Fraunces (headings, 400/600/400 italic) + Inter (400/500/600) from Google Fonts with `display=swap` and preconnect.
+- Palette: Charcoal Silk `#3F3F44` and Vanilla Bean `#F5F1E8`. Vanilla is the page background; charcoal is text, buttons, the active nav pill, the footer and other dark sections. Borders, muted text, cards and hover states are tints and shades of those two only (no third brand hue). Studio keeps muted green / red / gold only for status (live, failed, preview).
+- Fonts: Bodoni Moda (headings — a high-contrast didone close to the brand swatch; 400, 600, and 400 italic, with `display=swap`) + Jost (body and UI — a geometric sans at 400/500/600, not the thin cuts).
+- A small four-point sparkle (inline SVG) sits next to the site wordmark, the home-page headline, and the Studio wordmark.
 - All text/background pairs are WCAG AA (≥ 4.5:1); the exact ratios are in the comments at the top of `main.css`. axe-core reports no violations on any page.
 - No JavaScript is needed for any content. The only inline script forwards Netlify Identity invite links to `/admin/`.
 - Headshot: `akil-400/640/960.webp` (14–58 KB) with a 51 KB JPEG fallback, served via `<picture srcset>`.
