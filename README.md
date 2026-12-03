@@ -38,9 +38,9 @@ src/
   _data/site.js          Site-wide settings: URL, email, links
   assets/css/main.css    All styling (no JavaScript is needed to view the site)
   assets/img/            Headshot (WebP + JPEG), og-default.jpg (1200×630), uploads/ (CMS images)
-  static/                favicon.ico/.svg (the “A” monogram), apple-touch-icon, manifest icons (copied to site root)
-  assets/img/logo-mark.svg  CurrentColor monogram; logo-cms.png is the CMS header logo
-  _includes/logo-mark.njk The same monogram, inlined in the header, footer and Studio
+  static/                favicon.ico/.svg (the circular AA seal), apple-touch-icon, manifest icons (copied to site root)
+  assets/img/logo-mark.svg  CurrentColor circular AA seal; logo-cms.png is the CMS header logo
+  _includes/logo-mark.njk The same seal, inlined in the header, footer and Studio
   admin/                 Decap CMS (index.html + config.yml)
   studio/index.njk       /studio/ — private owner dashboard shell (noindex)
   assets/js/studio-compose.js  The composer: Thought / Blog post / Photo
