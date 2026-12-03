@@ -1,6 +1,7 @@
 // Eleventy config — Markdown posts in src/posts become pages at /blog/<slug>/
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import matter from "gray-matter";
 
 const TZ = "America/Detroit";
@@ -105,6 +106,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("absolutizeHtml", (html, base) =>
     String(html || "").replace(/(href|src)="\/(?!\/)/g, `$1="${base.replace(/\/$/, "")}/`)
   );
+  // Content hash for fingerprint-free CSS/JS so caches don't serve a stale sheet.
+  eleventyConfig.addFilter("assetQuery", (url) => {
+    const rel = String(url).replace(/^\//, "").split("?")[0];
+    const file = path.join("src", rel);
+    const hash = crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex").slice(0, 8);
+    return `${url}?v=${hash}`;
+  });
   // Escape for use inside XML (RSS)
   eleventyConfig.addFilter("xmlEscape", (s) =>
     String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
