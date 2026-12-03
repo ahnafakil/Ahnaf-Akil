@@ -10,7 +10,7 @@ preview_urls = false
 crons = ["*/15 * * * *"]
 
 [vars]
-UPTIME_URL = "https://ahnafakil.com"
+UPTIME_URL = "https://ahnafakil.pages.dev/"
 NOTIFY_TO = "ahnaf2518akil@gmail.com"
 NOTIFY_FROM = "contact@ahnafakil.com"
 
@@ -18,7 +18,7 @@ NOTIFY_FROM = "contact@ahnafakil.com"
 [[d1_databases]]
 binding = "DB"
 database_name = "ahnafakil"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "335c96e1-f2c6-4bf3-a584-44ab3eae492a"
 migrations_dir = "../../migrations"
 
 # Cloudflare Email Sending. Workers Free: only verified destination addresses, so lock it to the owner.

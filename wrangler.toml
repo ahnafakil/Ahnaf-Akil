@@ -9,7 +9,7 @@ compatibility_date = "2026-11-25"
 [[d1_databases]]
 binding = "DB"
 database_name = "ahnafakil"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "335c96e1-f2c6-4bf3-a584-44ab3eae492a"
 migrations_dir = "migrations"
 
 # Contact-form emails go through the jobs Worker, which owns the send_email binding.
