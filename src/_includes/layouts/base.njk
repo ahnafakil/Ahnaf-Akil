@@ -77,6 +77,18 @@
     <div>
       <p class="footer-brand">{% set class = "logo-sm" %}{% include "logo-mark.njk" %}<span>{{ site.name }}</span></p>
       <p class="footer-note">Troy, Michigan · Bangla &amp; English</p>
+      {% if site.social and site.social.length %}
+      {% from "social-icon.njk" import icon %}
+      <ul class="footer-social">
+        {% for item in site.social %}
+        <li>
+          <a href="{{ item.url }}" target="_blank" rel="noopener me"{% if item.handle %} aria-label="{{ item.name }}, {{ item.handle }} (opens in a new tab)"{% else %} aria-label="{{ item.name }} (opens in a new tab)"{% endif %}>
+            {{ icon(item.id) }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
     </div>
     <ul class="footer-links">
       <li><a href="/blog/">Blog</a></li>

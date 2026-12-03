@@ -34,9 +34,29 @@ permalink: /contact/
       </div>
       <div class="card">
         <h2 class="h3">Elsewhere</h2>
-        <p><a href="{{ site.linkedinUrl }}" rel="noopener">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
+        <p><a href="/feed.xml">RSS feed</a></p>
         <p class="muted">Based in Troy, Michigan.</p>
       </div>
     </aside>
+  </div>
+</section>
+
+<section class="section section-tight social-section" aria-labelledby="social-h">
+  <div class="wrap">
+    <h2 id="social-h">Find me on social</h2>
+    <ul class="social-grid">
+      {% from "social-icon.njk" import icon %}
+      {% for item in site.social %}
+      <li>
+        <a class="social-card" href="{{ item.url }}" target="_blank" rel="noopener me"{% if item.handle %} aria-label="{{ item.name }}, {{ item.handle }} (opens in a new tab)"{% else %} aria-label="{{ item.name }} (opens in a new tab)"{% endif %}>
+          <span class="social-icon" aria-hidden="true">{{ icon(item.id) }}</span>
+          <span class="social-text">
+            <span class="social-name">{{ item.name }}</span>
+            {% if item.handle %}<span class="social-handle">{{ item.handle }}</span>{% endif %}
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
