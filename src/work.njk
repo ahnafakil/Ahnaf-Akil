@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+title: Work
+description: "A selection of projects from Ahnaf Akil, spanning iOS development, Python tooling, IT automation, client websites and web work."
+permalink: /work/
+---
+<section class="page-head">
+  <div class="wrap-narrow">
+    <p class="eyebrow">{% set class = "sparkle-sm" %}{% include "sparkle.njk" %}Selected work</p>
+    <h1>Projects</h1>
+    <p class="lead">Each project is a chance to learn something specific. Listed newest to oldest, with honest notes on what worked, what didn’t, and what I’d do differently.</p>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="work-grid">
+      {% for p in collections.projects %}
+        {% set hl = "h2" %}
+        {% include "project-card.njk" %}
+      {% else %}
+        <p class="empty">No projects listed yet.</p>
+      {% endfor %}
+    </div>
+    <p class="work-cta">Have a project in mind? <a href="/contact/">Get in touch</a>.</p>
+  </div>
+</section>

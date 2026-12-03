@@ -25,6 +25,8 @@ src/
   thoughts/*.md          One thought per file (body = the text; optional quote: true + attribution)
   thoughts/thoughts.11tydata.js  Each file becomes /thoughts/<slug>/ (permalink page)
   photos.njk             /photos/ — masonry gallery + lightbox (assets/js/lightbox.js)
+  work.njk               /work/ — project cards (from src/projects/*.md)
+  projects/*.md          One project per file (title, period, stack, optional link)
   photos/*.md            One photo post per file (images list + optional caption); originals in photos/images/
   _data/photos.js        Builds resized WebP copies (400/800/1600 px) of every photo with @11ty/eleventy-img
   posts/*.md             The blog posts (one Markdown file each)

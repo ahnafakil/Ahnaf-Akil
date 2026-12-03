@@ -1,0 +1,19 @@
+{# One project card. Expects `p` (a collection item). Set `hl` for the heading level (h2 on /work/, h3 in teasers). #}
+{%- set tag = hl or "h2" -%}
+{%- set n = p.data.order -%}
+<article class="work-card">
+  <p class="work-meta">
+    {% if n %}<span class="work-index">P / {{ n | pad3 }}</span>{% endif %}
+    <span>{{ p.data.category }}{% if p.data.period %} · {{ p.data.period }}{% endif %}{% if p.data.status %} · {{ p.data.status }}{% endif %}</span>
+  </p>
+  <{{ tag }} class="work-title">{{ p.data.title }}</{{ tag }}>
+  <div class="work-desc prose">{{ p.templateContent | safe }}</div>
+  {% if p.data.stack and p.data.stack.length %}
+  <ul class="work-tags" aria-label="Technologies">
+    {% for t in p.data.stack %}<li>{{ t }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if p.data.link %}
+  <p class="work-links"><a href="{{ p.data.link }}" rel="noopener">{{ p.data.linkLabel or "Visit site" }} →</a></p>
+  {% endif %}
+</article>

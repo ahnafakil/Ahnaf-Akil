@@ -71,7 +71,11 @@
   status = 301
 [[redirects]]
   from = "/projects.html"
-  to = "/about/"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/projects/"
+  to = "/work/"
   status = 301
 [[redirects]]
   from = "/post.html"

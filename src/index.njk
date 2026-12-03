@@ -58,7 +58,24 @@ structuredData:
 </section>
 {% endif %}
 
-<section class="section" aria-labelledby="about-h">
+{% if collections.projects.length %}
+<section class="section" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="work-h">Selected work</h2>
+      <a class="more-link" href="/work/">All projects →</a>
+    </div>
+    <div class="work-grid work-grid-tease">
+      {% for p in collections.projects | featured %}
+        {% set hl = "h3" %}
+        {% include "project-card.njk" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section-tint" aria-labelledby="about-h">
   <div class="wrap-narrow">
     <h2 id="about-h">About</h2>
     <p class="lead">I’m Ahnaf Akil, based in Troy, Michigan. I speak Bangla and English.</p>

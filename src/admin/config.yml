@@ -87,3 +87,27 @@ collections:
       - { label: "Caption", name: "caption", widget: "text", required: false, hint: "Optional. Applies to all pictures in this post." }
       - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ssZ", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
       - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }
+
+  # Projects shown on /work/ and the home-page teaser. The description is the file body.
+  - name: "projects"
+    label: "Projects"
+    label_singular: "Project"
+    folder: "src/projects"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    summary: "{{order}} — {{title}}"
+    sortable_fields: ["order", "title", "category"]
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Order", name: "order", widget: "number", value_type: "int", hint: "Lower numbers appear first (1 is P / 001). The original page was listed newest to oldest." }
+      - { label: "Category", name: "category", widget: "string", hint: "e.g. iOS, Web, Python, Database, Automation." }
+      - { label: "Period", name: "period", widget: "string", hint: "e.g. 2026, Apr 2025, Mar 2026." }
+      - { label: "Status", name: "status", widget: "string", required: false, hint: "Optional. e.g. In Progress, Almost Live." }
+      - { label: "Tech stack", name: "stack", widget: "list", required: false, hint: "Add a term and press enter, e.g. SwiftUI." }
+      - { label: "Link", name: "link", widget: "string", required: false, hint: "Optional. A working URL for the site or repo." }
+      - { label: "Link label", name: "linkLabel", widget: "string", required: false, default: "Visit site", hint: "Used if a link is set, e.g. Visit site." }
+      - { label: "Show in Selected work", name: "featured", widget: "boolean", default: false, required: false, hint: "Turn on to include this project in the home-page teaser." }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Description", name: "body", widget: "text", hint: "A short paragraph. Keep it factual." }

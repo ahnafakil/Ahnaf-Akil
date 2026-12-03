@@ -64,6 +64,13 @@ export default function (eleventyConfig) {
       .sort((a, b) => b.date - a.date)
   );
 
+  eleventyConfig.addCollection("projects", (api) =>
+    api
+      .getFilteredByGlob("src/projects/*.md")
+      .filter((p) => showDrafts || !p.data.draft)
+      .sort((a, b) => (a.data.order || 99) - (b.data.order || 99))
+  );
+
   eleventyConfig.addCollection("tagList", (api) => {
     const counts = new Map();
     api
@@ -84,6 +91,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("dateRfc822", (v) => toDate(v).toUTCString());
   eleventyConfig.addFilter("absoluteUrl", (path, base) => new URL(path, base).href);
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
+  eleventyConfig.addFilter("pad3", (n) => String(n ?? "").padStart(3, "0"));
+  eleventyConfig.addFilter("featured", (arr) => (arr || []).filter((p) => p.data && p.data.featured));
   eleventyConfig.addFilter("slugTag", (s) =>
     String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
   );
