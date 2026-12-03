@@ -1,0 +1,15 @@
+# Local-only values for `npm run dev` (wrangler pages dev). Copy to .dev.vars (git-ignored).
+# These point at the offline stand-ins in tools/mock-services.mjs (`npm run mock`, port 9100).
+# Never put real secrets in this example file; real values go in the Cloudflare dashboard.
+CF_ACCESS_TEAM_DOMAIN=test.cloudflareaccess.com
+CF_ACCESS_AUD=test-aud
+CF_ACCESS_CERTS_URL=http://localhost:9100/cdn-cgi/access/certs
+GITHUB_TOKEN=ghtest
+GITHUB_API_BASE=http://localhost:9100
+GITHUB_OAUTH_CLIENT_ID=oauth-client-id
+GITHUB_OAUTH_CLIENT_SECRET=oauth-client-secret
+GITHUB_OAUTH_BASE=http://localhost:9100
+CF_API_TOKEN=cftest
+CF_ACCOUNT_ID=ACC
+CF_API_BASE=http://localhost:9100/client/v4
+RATE_SALT=local-dev

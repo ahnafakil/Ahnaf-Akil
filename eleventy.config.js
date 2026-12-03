@@ -16,6 +16,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/admin/config.yml": "admin/config.yml" });
   eleventyConfig.addPassthroughCopy({ "src/static": "/" }); // favicons, manifest, robots.txt
+  eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers", "src/_redirects": "_redirects" }); // Cloudflare Pages config
   eleventyConfig.addWatchTarget("src/assets/css/");
 
   // Skip drafts entirely (no page, not in lists, feed or sitemap) unless running `npm start`
@@ -45,8 +46,8 @@ export default function (eleventyConfig) {
         };
       })
       .sort((a, b) => b.date.localeCompare(a.date));
-    fs.mkdirSync("netlify/data", { recursive: true });
-    fs.writeFileSync("netlify/data/posts.json", JSON.stringify(list, null, 2));
+    fs.mkdirSync("lib/data", { recursive: true });
+    fs.writeFileSync("lib/data/posts.json", JSON.stringify(list, null, 2)); // bundled into functions/api/studio
   });
 
   // ---- Collections ----

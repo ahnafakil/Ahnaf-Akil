@@ -1,5 +1,5 @@
 // Studio composer: three modes (Thought, Blog post, Photo). Posts go to /api/studio/publish,
-// which commits the new files to GitHub in one commit; Netlify then rebuilds the site.
+// which commits the new files to GitHub in one commit; Cloudflare Pages then rebuilds the site.
 const MODES = [
   ["thought", "Thought", "A short post, like a tweet or a quote"],
   ["post", "Blog post", "A longer piece with a title"],
@@ -51,7 +51,7 @@ function draw() {
       <div class="compose-main" id="cpanel" role="tabpanel" aria-labelledby="tab-${m}"><form class="panel compose-form" id="cform" novalidate>
         ${m === "thought" ? thoughtForm() : m === "post" ? postForm() : photoForm()}
         <div class="compose-actions">
-          <button class="btn" type="submit" ${S.busy || S.configured === false ? "disabled" : ""}>${S.busy ? "Posting…" : submitLabel()}</button>
+          <button class="btn" type="submit" ${S.busy || S.configured === false ? "disabled" : ""}>${S.busy ? (S.progress || "Posting…") : submitLabel()}</button>
           <span class="hint" id="count" aria-live="off">${counter()}</span>
         </div>
         <div id="status">${statusHtml()}</div>
@@ -65,10 +65,10 @@ const statusHtml = () => (S.status ? `<div class="banner ${S.status.kind === "ok
 
 function setup() {
   return `<div class="panel setup"><div class="panel-head"><h2>Connect GitHub to publish from here</h2></div>
-  <p class="hint">The Studio saves new posts by committing them to your site’s GitHub repo, then Netlify rebuilds the site. It needs three environment variables that only the server can see.</p>
+  <p class="hint">The Studio saves new posts by committing them to your site’s GitHub repo, then Cloudflare Pages rebuilds the site. It needs a GitHub token that only the server can see.</p>
   <ol><li>GitHub → Settings → Developer settings → Fine-grained tokens → <b>Generate new token</b>. Give it access to <em>only this repo</em> with <b>Contents: Read and write</b>.</li>
-  <li>Netlify → Site configuration → Environment variables: add <code>GITHUB_TOKEN</code> (the token), <code>GITHUB_REPO</code> (like <code>yourname/your-repo</code>) and, if it isn’t <code>main</code>, <code>GITHUB_BRANCH</code>.</li>
-  <li>Trigger a new deploy.</li></ol></div>`;
+  <li>Cloudflare → Workers &amp; Pages → your project → Settings → Variables and Secrets: add the secret <code>GITHUB_TOKEN</code> (the token). <code>GITHUB_REPO</code> and <code>GITHUB_BRANCH</code> are already in <code>wrangler.toml</code>.</li>
+  <li>Redeploy the latest deployment.</li></ol></div>`;
 }
 
 function thoughtForm() {
@@ -111,7 +111,7 @@ function aside() {
       <div class="tpreview${t.quote ? " q" : ""}"><div class="av" aria-hidden="true">AA</div><div><p class="th"><b>Ahnaf Akil</b> <span>now</span></p>
       <p class="tx" id="pv-text">${previewText()}</p><p class="at" id="pv-attr" ${t.quote && t.attribution ? "" : "hidden"}>— ${esc(t.attribution)}</p></div></div>`;
   }
-  if (S.mode === "post") return `<h2>Blog post</h2><p class="hint">Goes to /blog/ and the RSS feed. It’s live about a minute after you publish (Netlify rebuilds the site). Drafts stay hidden and show up in Posts here.</p><p class="hint">For a one-liner or a quote, switch to <b>Thought</b>. That’s the default for short notes.</p>`;
+  if (S.mode === "post") return `<h2>Blog post</h2><p class="hint">Goes to /blog/ and the RSS feed. It’s live a minute or two after you publish (Cloudflare Pages rebuilds the site). Drafts stay hidden and show up in Posts here.</p><p class="hint">For a one-liner or a quote, switch to <b>Thought</b>. That’s the default for short notes.</p>`;
   return `<h2>Photos</h2><p class="hint">Goes to /photos/, newest first, in a gallery with a viewer. All pictures in one post share the caption and are saved in a single update.</p>`;
 }
 const previewText = () => (S.thought.text.trim() ? esc(S.thought.text.trim()) : '<span class="ph">Your thought appears here…</span>');
@@ -198,16 +198,25 @@ async function onSubmit(e) {
   } else {
     if (!S.photo.items.length) return fail("Add at least one photo.");
     if (photoBytes() > MAX_TOTAL) return fail("These photos are too big to send at once. Remove a few and post them in two batches.");
-    body = { mode: m, caption: S.photo.caption, images: S.photo.items.map((i) => ({ data: i.data, alt: i.alt })) };
+    body = { mode: m, caption: S.photo.caption, images: [] };
   }
   S.busy = true; S.status = null; draw();
   try {
+    if (m === "photo") {
+      // One request per photo (keeps each server request small), then one commit for the whole post.
+      for (const [i, it] of S.photo.items.entries()) {
+        S.progress = `Uploading photo ${i + 1} of ${S.photo.items.length}…`; draw();
+        it.blob = it.blob || await ctx.api("publish/image", { method: "POST", body: it.data });
+        body.images.push({ sha: it.blob.sha, ext: it.blob.ext, size: it.blob.size, alt: it.alt });
+      }
+      S.progress = null;
+    }
     const r = await ctx.api("publish", { method: "POST", body: JSON.stringify(body) });
     S.busy = false;
     const where = { thought: "Thoughts", post: "the blog", photo: "Photos" }[m];
     const live = r.draft
       ? "Saved as a draft. It’s hidden from the site, and shows up under Posts once the site rebuilds (about a minute)."
-      : `It will be on <a href="${esc(r.url)}" target="_blank" rel="noopener">${where} ↗</a> in about a minute, once Netlify rebuilds the site.`;
+      : `It will be on <a href="${esc(r.url)}" target="_blank" rel="noopener">${where} ↗</a> in a minute or two, once Cloudflare Pages rebuilds the site.`;
     S.status = r.demo
       ? { kind: "ok", html: "<strong>Preview only.</strong> Nothing was published, because this is sample-data mode. Once you sign in on the live site, this posts for real." }
       : { kind: "ok", html: `<strong>Saved.</strong> ${live}${r.commitUrl ? ` <a href="${esc(r.commitUrl)}" target="_blank" rel="noopener">See the change ↗</a>` : ""}` };
@@ -216,7 +225,7 @@ async function onSubmit(e) {
     if (m === "photo") { S.photo.items.forEach((i) => URL.revokeObjectURL(i.url)); S.photo = { caption: "", items: [] }; }
     draw();
   } catch (err) {
-    S.busy = false;
+    S.busy = false; S.progress = null;
     S.status = { kind: "error", html: `Couldn’t post that. ${esc(err.message)}` };
     draw();
   }

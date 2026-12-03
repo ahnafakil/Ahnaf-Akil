@@ -1,0 +1,27 @@
+# Cloudflare Pages project config (read by Pages CI and by `npm run dev`).
+# Build command and output dir are set in the Pages dashboard: `npm run build` → `_site`.
+name = "ahnafakil"
+pages_build_output_dir = "_site"
+compatibility_date = "2026-11-25"
+
+# D1: page views, contact messages, uptime (schema in migrations/).
+# Create it once with `npx wrangler d1 create ahnafakil` and paste the id here (also in workers/jobs/wrangler.toml).
+[[d1_databases]]
+binding = "DB"
+database_name = "ahnafakil"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Contact-form emails go through the jobs Worker, which owns the send_email binding.
+[[services]]
+binding = "MAILER"
+service = "ahnafakil-jobs"
+
+[vars]
+CF_PAGES_PROJECT = "ahnafakil"
+GITHUB_REPO = "ahnafakil/Ahnaf-Akil"
+GITHUB_BRANCH = "main"
+STUDIO_ALLOWED_EMAILS = "ahnaf2518akil@gmail.com"
+# Secrets (set in the dashboard or with `wrangler pages secret put`, never here):
+# CF_ACCESS_TEAM_DOMAIN, CF_ACCESS_AUD, CF_API_TOKEN, CF_ACCOUNT_ID, GITHUB_TOKEN,
+# GITHUB_OAUTH_CLIENT_ID, GITHUB_OAUTH_CLIENT_SECRET, RATE_SALT

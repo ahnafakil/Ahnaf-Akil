@@ -58,7 +58,7 @@ const health = {
 export function mock(path, opts = {}) {
   const wait = (v) => new Promise((r) => setTimeout(() => r(structuredClone(v)), 120));
   if (path === "posts") return wait({ posts });
-  if (path === "messages") return wait({ configured: true, formFound: true, messages, unread: messages.filter((m) => !m.read).length });
+  if (path === "messages") return wait({ configured: true, messages, unread: messages.filter((m) => !m.read).length });
   if (path === "messages/read") {
     const { ids, read } = JSON.parse(opts.body);
     messages.forEach((m) => { if (ids.includes(m.id)) m.read = read !== false; });
@@ -67,6 +67,7 @@ export function mock(path, opts = {}) {
   if (path === "stats") return wait({ series, total30, total7: series.slice(-7).reduce((a, d) => a + d.views, 0), today: series[29].views, topPosts, topPages });
   if (path === "health") return wait(health);
   if (path === "compose") return wait({ configured: true });
+  if (path === "publish/image") return wait({ sha: "0".repeat(40), ext: "jpg", size: Math.round(String(opts.body || "").length * 0.75) });
   if (path === "publish") {
     const b = JSON.parse(opts.body);
     return wait({ ok: true, demo: true, kind: b.mode, draft: Boolean(b.draft), url: { thought: "/thoughts/", post: "/blog/", photo: "/photos/" }[b.mode] });

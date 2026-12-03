@@ -1,0 +1,30 @@
+# ahnafakil-jobs: uptime cron (every 15 min) + contact-form email sender.
+# Deploy from the repo root:  npx wrangler deploy -c workers/jobs/wrangler.toml
+name = "ahnafakil-jobs"
+main = "index.js"
+compatibility_date = "2026-11-25"
+workers_dev = false   # no public *.workers.dev URL: only the Pages project (service binding) and the cron call it
+preview_urls = false
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+UPTIME_URL = "https://ahnafakil.com"
+NOTIFY_TO = "ahnaf2518akil@gmail.com"
+NOTIFY_FROM = "contact@ahnafakil.com"
+
+# Same D1 database as the Pages project (replace database_id after `wrangler d1 create ahnafakil`).
+[[d1_databases]]
+binding = "DB"
+database_name = "ahnafakil"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "../../migrations"
+
+# Cloudflare Email Sending. Workers Free: only verified destination addresses, so lock it to the owner.
+[[send_email]]
+name = "EMAIL"
+destination_address = "ahnaf2518akil@gmail.com"
+
+[observability]
+enabled = true

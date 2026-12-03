@@ -1,17 +1,14 @@
 # Decap CMS — the writing interface at https://ahnafakil.com/admin/
 #
-# Login method: Netlify Identity + Git Gateway (see README.md > "Turn on the CMS").
-# Note: Netlify marks Git Gateway as deprecated for NEW setups (it still works).
-# If it ever gives trouble, swap the backend block for the GitHub one below.
+# Login: "Login with GitHub". The popup goes to /api/auth → GitHub → /api/callback (functions/api/),
+# which uses the GitHub OAuth app in GITHUB_OAUTH_CLIENT_ID / GITHUB_OAUTH_CLIENT_SECRET.
+# Your GitHub account needs push access to the repo. /admin/ itself is also behind Cloudflare Access.
 backend:
-  name: git-gateway
+  name: github
+  repo: ahnafakil/Ahnaf-Akil
   branch: main
-
-# --- Alternative: log in with GitHub directly (needs a GitHub OAuth app wired through Netlify) ---
-# backend:
-#   name: github
-#   repo: ahnafakil/Ahnaf-Akil
-#   branch: main
+  base_url: https://ahnafakil.com
+  auth_endpoint: api/auth
 
 # "simple" = hit Publish and the post goes live. For a review step first, uncomment:
 # publish_mode: editorial_workflow

@@ -1,0 +1,11 @@
+# Cloudflare Pages redirects (moved from netlify.toml). Copied to _site/_redirects by Eleventy.
+# www → apex is NOT here: Pages _redirects can't match on host. It's a Cloudflare Redirect Rule (see README).
+
+# Old URLs from the previous version of the site
+/blog.html      /blog/   301
+/about.html     /about/  301
+/contact.html   /contact/ 301
+/index.html     /        301
+/projects.html  /work/   301
+/projects/      /work/   301
+/post.html      /blog/   301

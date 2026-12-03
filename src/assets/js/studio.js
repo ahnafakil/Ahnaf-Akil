@@ -1,5 +1,6 @@
 // Studio — private dashboard. Vanilla JS, no framework.
-// Data comes from /api/studio/* (Netlify Functions that check the Identity login).
+// Data comes from /api/studio/* (Cloudflare Pages Functions). Sign-in is Cloudflare Access: it guards
+// /studio and /api/studio at the edge, and the API re-checks the Access token on every call.
 // With ?demo=1 it uses sample data from studio-mock.js and shows a "Preview data" banner.
 import { mock } from "/assets/js/studio-mock.js";
 import { mountComposer } from "/assets/js/studio-compose.js";
@@ -35,12 +36,10 @@ const editUrl = (slug) => `/admin/#/collections/posts/entries/${encodeURICompone
 // ---------- data ----------
 async function api(path, opts = {}) {
   if (DEMO) return mock(path, opts);
-  const token = await state.user.jwt();
-  const res = await fetch(`/api/studio/${path}`, {
-    ...opts,
-    headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-  });
-  if (res.status === 401) { signedOut(); throw new Error("Signed out"); }
+  // Same-origin: the browser sends the Access session cookie; Access adds the signed JWT header.
+  // An expired session comes back as a redirect to the Access login, which we treat as signed out.
+  const res = await fetch(`/api/studio/${path}`, { ...opts, redirect: "manual", headers: { "content-type": "application/json" } });
+  if (res.type === "opaqueredirect" || res.status === 401 || res.status === 403) { signedOut(); throw new Error("Signed out"); }
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(body.error || `Request failed (${res.status})`);
   return body;
@@ -56,25 +55,18 @@ function loadAll() { ["posts", "messages", "stats", "health"].forEach((k) => loa
 
 // ---------- auth ----------
 function signedOut() { state.user = null; state.composerMounted = false; state.data = {}; render(); }
-function loadWidget() {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement("script");
-    s.src = "https://identity.netlify.com/v1/netlify-identity-widget.js";
-    s.onload = resolve; s.onerror = () => reject(new Error("Could not load the sign-in widget."));
-    document.head.appendChild(s);
-  });
-}
 async function boot() {
   if (DEMO) { state.user = { email: "preview@example.com" }; route(); loadAll(); return; }
+  state.checking = true;
   render();
   try {
-    await loadWidget();
-    const ni = window.netlifyIdentity;
-    ni.on("login", (u) => { state.user = u; ni.close(); render(); loadAll(); });
-    ni.on("logout", signedOut);
-    state.user = ni.currentUser();
-    if (state.user) { route(); loadAll(); } else { render(); }
-  } catch (e) { state.loginError = e.message; render(); }
+    const res = await fetch("/api/studio/me", { redirect: "manual" });
+    if (res.ok) { state.user = await res.json(); }
+    else if (res.status === 403) state.loginError = "This account isn’t allowed in the Studio. Sign out and use your own email.";
+    else if (res.status === 503) state.loginError = "Sign-in isn’t set up yet (Cloudflare Access settings are missing).";
+  } catch { /* offline or blocked: show the sign-in screen */ }
+  state.checking = false;
+  if (state.user) { route(); loadAll(); } else render();
 }
 
 // ---------- routing ----------
@@ -116,11 +108,11 @@ const head = (title, sub, withBtn = true) => `<header class="head"><div><h1>${es
 const empty = (title, text) => `<div class="empty"><strong>${esc(title)}</strong>${esc(text)}</div>`;
 const loadingBox = (what) => `<div class="empty">Loading ${esc(what)}…</div>`;
 const errorBox = (what, msg) => `<div class="empty"><strong>Couldn’t load ${esc(what)}</strong>${esc(msg)}</div>`;
-const setupCard = (what) => `<div class="panel setup"><div class="panel-head"><h2>Connect Netlify to see ${esc(what)}</h2></div>
-  <p class="hint">The Studio reads this from the Netlify API, using two environment variables that only the server can see.</p>
-  <ol><li>In Netlify: User settings → Applications → <b>New access token</b>. Copy it.</li>
-  <li>Site configuration → Environment variables → add <code>NETLIFY_API_TOKEN</code> (that token) and <code>NETLIFY_SITE_ID</code> (Site configuration → Site ID).</li>
-  <li>Trigger a new deploy.</li></ol></div>`;
+const setupCard = (what) => `<div class="panel setup"><div class="panel-head"><h2>Connect Cloudflare to see ${esc(what)}</h2></div>
+  <p class="hint">The Studio reads this from the Cloudflare API with a read-only token that only the server can see.</p>
+  <ol><li>Cloudflare → My Profile → API Tokens → <b>Create token</b> → Custom: <i>Account · Cloudflare Pages · Read</i>. Copy it.</li>
+  <li>Workers &amp; Pages → your project → Settings → Variables and Secrets: add <code>CF_API_TOKEN</code> (that token) and <code>CF_ACCOUNT_ID</code>.</li>
+  <li>Redeploy the latest deployment.</li></ol></div>`;
 
 function source(key, what, render) {
   if (state.errors[key]) return errorBox(what, state.errors[key]);
@@ -204,11 +196,11 @@ const VIEW = {
       ${kpi("Published posts", posts ? num(pub.length) : "—", posts ? `${num(drafts.length)} in draft` : "")}
       ${kpi("Uptime, 30 days", up?.pct30 != null ? `${up.pct30}%` : "—", up?.last ? `Last check ${ago(up.last.t)}` : up ? "No checks yet" : "")}
     </div>`;
-    const msgs = messages?.configured === false ? `<div class="empty"><strong>Messages aren’t connected</strong>Add the Netlify API token (see README).</div>` :
+    const msgs = messages?.configured === false ? `<div class="empty"><strong>Messages aren’t connected</strong>Bind the D1 database (see README).</div>` :
       source("messages", "messages", (d) => d.messages.length ? `<ul class="rows">${d.messages.slice(0, 4).map((m) => messageRow(m, true)).join("")}</ul>` : empty("No messages yet.", "When someone uses the contact form, it appears here."));
     const latest = source("posts", "posts", (d) => d.posts.length ? `<ul class="rows">${d.posts.slice(0, 4).map(postRow).join("")}</ul>` : empty("No posts yet.", "Write your first one."));
     const top = source("stats", "stats", (d) => d.topPosts.length ? `<ul class="rows">${d.topPosts.slice(0, 5).map((p) => `<li class="row"><a class="t" href="${esc(p.path)}" target="_blank" rel="noopener">${esc(p.title || p.path)}</a><div class="r">${num(p.views)} views</div></li>`).join("")}</ul>` : empty("No views yet.", "Counts start as soon as people visit."));
-    const dep = health?.configured === false ? `<div class="empty"><strong>Deploys aren’t connected</strong>Add the Netlify API token (see README).</div>` :
+    const dep = health?.configured === false ? `<div class="empty"><strong>Deploys aren’t connected</strong>Add the Cloudflare API token (see README).</div>` :
       source("health", "deploys", (d) => d.deploys?.length ? `<ul class="rows">${d.deploys.slice(0, 4).map(deployRow).join("")}</ul>` : empty("No deploys yet.", ""));
     return `${head(greeting(), "Your site at a glance: readers, messages, and whether everything is running.")}
       ${previewBanner()}${contextBanner()}${kpis}
@@ -237,7 +229,6 @@ const VIEW = {
     const d = state.data.messages;
     let body;
     if (d?.configured === false) body = setupCard("contact messages");
-    else if (d && d.formFound === false) body = `<div class="empty"><strong>No “contact” form found yet</strong>Netlify creates it on the first deploy that includes the contact page. Send a test message after deploying.</div>`;
     else body = source("messages", "messages", (x) => x.messages.length
       ? `<section class="panel"><div class="panel-head"><h2>${num(x.unread)} unread · ${num(x.messages.length)} total</h2>${x.unread ? '<button class="link-btn" data-action="readall">Mark all as read</button>' : ""}</div><ul class="rows">${x.messages.map((m) => messageRow(m, false)).join("")}</ul></section>`
       : empty("No messages yet.", "When someone uses the contact form, it appears here."));
@@ -310,9 +301,9 @@ function loginScreen() {
     <div class="login-art"><div class="wm">${LOGO}<span>AHNAF AKIL</span></div><h2>The studio behind the writing.</h2><a href="/">← Back to the site</a></div>
     <div class="login-form"><div class="login-box">
       <div class="eyebrow">STUDIO</div><h1>Sign in</h1>
-      <p>For the site owner. There is no public sign-up; access is by invitation.</p>
+      <p>For the site owner only. Sign in with your email: Cloudflare sends you a one-time code (or use Google).</p>
       ${state.loginError ? `<p role="alert" style="color:var(--bad)">${esc(state.loginError)}</p>` : ""}
-      <button class="btn" data-action="signin">Sign in</button>
+      ${state.checking ? `<p class="hint">Checking your sign-in…</p>` : `<button class="btn" data-action="signin">Sign in</button>`}
       ${(IS_LOCAL || DEMO) ? `<a class="alt" href="/studio/?demo=1">Preview with sample data</a>` : ""}
     </div></div></main>`;
 }
@@ -334,8 +325,9 @@ app.addEventListener("click", async (e) => {
   const el = e.target.closest("[data-action]");
   if (!el) return;
   const { action, id, tab } = el.dataset;
-  if (action === "signin") window.netlifyIdentity?.open("login");
-  if (action === "signout") { if (DEMO) { location.href = "/studio/"; } else window.netlifyIdentity?.logout(); }
+  // Reloading /studio/ lets Cloudflare Access show its login page; its logout URL ends the session.
+  if (action === "signin") location.href = "/studio/";
+  if (action === "signout") location.href = DEMO ? "/studio/" : "/cdn-cgi/access/logout";
   if (action === "tab") { state.tab = tab; render(); }
   if (action === "toggle") {
     const m = state.data.messages?.messages.find((x) => x.id === id);

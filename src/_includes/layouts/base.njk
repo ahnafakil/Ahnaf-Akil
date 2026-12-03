@@ -92,12 +92,6 @@
   </div>
 </footer>
 
-{# Netlify Identity invite/recovery links land on "/#invite_token=…". Send them to the CMS. #}
-<script>
-  if (/(invite|recovery|confirmation)_token=/.test(location.hash) && location.pathname.indexOf("/admin") !== 0) {
-    location.replace("/admin/" + location.hash);
-  }
-</script>
 {% if not noindex %}
 {# Privacy-friendly page-view counter: adds 1 to a daily count for this page. No cookies, no personal data. Skipped when Do Not Track / Global Privacy Control is on. #}
 <script>

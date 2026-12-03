@@ -1,0 +1,26 @@
+# Cloudflare Pages response headers (moved from netlify.toml). Copied to _site/_headers by Eleventy.
+# Note: these apply to static files only; Functions set their own headers.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# Fingerprint-free but rarely changing images: cache for a year.
+/assets/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# CSS/JS file names are not fingerprinted, so keep them fresh-ish.
+/assets/js/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/assets/css/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+# Private areas (also behind Cloudflare Access): never indexed, never cached.
+/studio/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

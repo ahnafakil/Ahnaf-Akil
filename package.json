@@ -2,12 +2,17 @@
   "name": "ahnafakil-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal site and blog for Ahnaf Akil (Eleventy + Decap CMS, hosted on Netlify)",
+  "description": "Personal site and blog for Ahnaf Akil (Eleventy + Decap CMS, hosted on Cloudflare Pages + Workers Free)",
   "type": "module",
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
-    "clean": "rm -rf _site"
+    "clean": "rm -rf _site",
+    "db:migrate:local": "wrangler d1 migrations apply ahnafakil --local --persist-to .wrangler/state",
+    "dev": "npm run build && wrangler pages dev _site --port 8788 --persist-to .wrangler/state",
+    "dev:jobs": "wrangler dev -c workers/jobs/wrangler.toml --port 8789 --test-scheduled --persist-to .wrangler/state",
+    "mock": "node tools/mock-services.mjs",
+    "test:e2e": "node tools/e2e.mjs"
   },
   "engines": {
     "node": ">=18"
@@ -15,10 +20,7 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2",
     "@11ty/eleventy-img": "^7.1.1",
-    "gray-matter": "^4.0.3"
-  },
-  "dependencies": {
-    "@netlify/blobs": "^11.1.12",
-    "@netlify/functions": "^6.1.2"
+    "gray-matter": "^4.0.3",
+    "wrangler": "^4.170.0"
   }
 }

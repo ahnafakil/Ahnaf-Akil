@@ -12,8 +12,7 @@ noindex: true
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-  <!-- Netlify Identity (login) + Decap CMS (the writing interface) -->
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <!-- Decap CMS (the writing interface). Login: "Login with GitHub" (popup via /api/auth). The page itself is behind Cloudflare Access. -->
   <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
   <script>
     if (window.CMS) {
